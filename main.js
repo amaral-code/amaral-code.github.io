@@ -261,9 +261,12 @@ new IntersectionObserver((entradas, obs) => {
     mostra($('#telaLogin'), passo <= 1 && !(passo === 1 && t > 0.97));
     mostra($('#telaFloresta'), passo >= 2 || (passo === 1 && t > 0.97));
     login(passo, t); floresta(passo, t); toca(passo, t);
-    if (!calmo && matchMedia('(min-width: 861px)').matches) {
-      phone.style.transform = `perspective(1200px) rotateY(${-12 + 24 * total}deg) rotate(${-3 + 6 * total}deg)`;
-    }
+    // O celular é desenhado em 270 x 540 e ampliado até ocupar o palco:
+    // tudo dentro dele cresce junto, sem refazer cada tamanho de fonte.
+    const palco = phone.parentElement;
+    const escala = Math.min(1.6, (palco.clientHeight - 24) / 556, (palco.clientWidth - 8) / 286);
+    const giro = calmo ? 'rotate(-2deg)' : `rotateY(${-12 + 24 * total}deg) rotate(${-3 + 6 * total}deg)`;
+    phone.style.transform = `perspective(1400px) scale(${escala}) ${giro}`;
   }
   let pedido = false;
   addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(() => { pedido = false; quadro(); }); } }, { passive: true });

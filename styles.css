@@ -597,3 +597,51 @@ a.cert:hover .cert__go { color: var(--red); }
 @media (prefers-reduced-motion: reduce) {
   .tc__vaga, .lg__cursor.on { animation: none !important; }
 }
+
+/* ---------- Celular maior: tamanho fixo, ampliado pelo JS até ocupar o palco ---------- */
+.palco { position: relative; overflow: visible; }
+.palco .phone, .palco .phone[style] { width: 270px; height: 540px; aspect-ratio: auto; flex: none; transition: none; }
+.tour__pin { padding: 72px var(--pad) 12px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.fl__topo { top: 10px; }
+.fl__cansaco { top: auto; bottom: 12px; }
+@media (max-width: 860px) {
+  /* Tablet e janelas estreitas: texto e celular continuam lado a lado. */
+  .tour__pin { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; gap: 18px; align-items: center; padding: 64px var(--pad) 10px; }
+  .passos { min-height: 260px; }
+  .passo h3 { font-size: clamp(30px, 6vw, 46px); }
+  .passo h3 br { display: inline; }
+  .passo p { font-size: 14px; }
+}
+@media (max-width: 600px) {
+  .tour__pin { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 4px; align-items: stretch; padding: 62px var(--pad) 6px; }
+  .tour__meta { margin-bottom: 6px; }
+  .passos { min-height: 128px; }
+  .passo h3 { font-size: 30px; }
+  .passo h3 br { display: none; }
+  .passo p { margin-top: 6px; font-size: 13px; }
+}
+
+/* ---------- Floresta com vida: sol, nuvens, pássaros, pessoas ---------- */
+.fl-sol { transform-box: fill-box; transform-origin: center; animation: girar 18s linear infinite; }
+.fl-nuvem { animation: nuvem 26s linear infinite; }
+.fl-nuvem--2 { animation-duration: 38s; animation-delay: -14s; }
+.fl-nuvem--3 { animation-duration: 32s; animation-delay: -24s; }
+.fl-passaro { animation: voar 11s linear infinite; }
+.fl-passaro--2 { animation-delay: -4s; animation-duration: 13s; }
+.fl-passaro--3 { animation-delay: -8s; animation-duration: 9s; }
+.fl-asa { transform-box: fill-box; transform-origin: center; animation: bater .35s ease-in-out infinite alternate; }
+.fl-anda { animation: andar 9s ease-in-out infinite alternate; }
+.fl-perna { transform-box: fill-box; transform-origin: top center; animation: perna .4s ease-in-out infinite alternate; }
+.fl-perna--b { animation-direction: alternate-reverse; }
+.fl-aceno { transform-box: fill-box; transform-origin: bottom left; animation: aceno .6s ease-in-out infinite alternate; }
+.fl-mato { transform-box: fill-box; transform-origin: bottom center; animation: mato 2.6s ease-in-out infinite alternate; }
+.fl-folha { animation: pagina 3s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes nuvem { from { transform: translateX(-90px); } to { transform: translateX(270px); } }
+@keyframes voar { from { transform: translate(-30px, 10px); } 50% { transform: translate(110px, -6px); } to { transform: translate(270px, 8px); } }
+@keyframes bater { from { transform: scaleY(1); } to { transform: scaleY(-.6); } }
+@keyframes andar { from { transform: translateX(0); } to { transform: translateX(46px); } }
+@keyframes perna { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes aceno { from { transform: rotate(-30deg); } to { transform: rotate(25deg); } }
+@keyframes mato { from { transform: skewX(-4deg); } to { transform: skewX(4deg); } }
+@keyframes pagina { 0%, 70% { transform: scaleX(1); } 85% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
