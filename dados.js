@@ -7,14 +7,28 @@ const EMAIL = 'miguel.amaral072@gmail.com';
 
 // Ferramentas: [glifo, nome, estilo do glifo]. A categoria aparece como
 // rótulo vermelho no primeiro item de cada grupo.
+// Ícone: 'dv:' é do Devicon, 'si:' do Simple Icons, o resto é desenho
+// próprio (ICONES) para o que não existe nesses bancos.
 const FERRAMENTAS = [
-  ['Análise de dados', [['SQL', 'SQL'], ['Py', 'Python', 'fill'], ['pd', 'pandas'], ['np', 'NumPy'], ['Jp', 'Jupyter', 'round'], ['Xl', 'Excel']]],
-  ['BI e visualização', [['BI', 'Power BI', 'fill'], ['DAX', 'DAX'], ['Tb', 'Tableau', 'round'], ['mpl', 'Matplotlib']]],
-  ['Ciência de dados e ML', [['sk', 'scikit-learn', 'round'], ['XG', 'XGBoost'], ['MLf', 'MLflow', 'fill']]],
-  ['CRM e Salesforce', [['SF', 'Salesforce', 'fill'], ['Apx', 'Apex'], ['SOQL', 'SOQL']]],
-  ['Engenharia de dados', [['PG', 'PostgreSQL', 'fill'], ['BQ', 'BigQuery'], ['dbt', 'dbt'], ['Af', 'Airflow', 'round'], ['Sp', 'PySpark']]],
-  ['Nuvem e entrega', [['AWS', 'AWS', 'fill'], ['Dkr', 'Docker'], ['Git', 'Git', 'round']]],
+  ['Análise de dados', [['svg:sql', 'SQL'], ['dv:python/python-original', 'Python'], ['dv:pandas/pandas-original', 'pandas'], ['dv:numpy/numpy-original', 'NumPy'], ['dv:jupyter/jupyter-original', 'Jupyter'], ['svg:excel', 'Excel']]],
+  ['BI e visualização', [['svg:powerbi', 'Power BI'], ['svg:dax', 'DAX'], ['svg:tableau', 'Tableau'], ['dv:matplotlib/matplotlib-original', 'Matplotlib']]],
+  ['Ciência de dados e ML', [['dv:scikitlearn/scikitlearn-original', 'scikit-learn'], ['svg:xgboost', 'XGBoost'], ['si:mlflow', 'MLflow']]],
+  ['CRM e Salesforce', [['dv:salesforce/salesforce-original', 'Salesforce'], ['svg:apex', 'Apex'], ['svg:soql', 'SOQL']]],
+  ['Engenharia de dados', [['dv:postgresql/postgresql-original', 'PostgreSQL'], ['si:googlebigquery', 'BigQuery'], ['svg:dbt', 'dbt'], ['dv:apacheairflow/apacheairflow-original', 'Airflow'], ['dv:apachespark/apachespark-original', 'PySpark']]],
+  ['Nuvem e entrega', [['dv:amazonwebservices/amazonwebservices-original-wordmark', 'AWS'], ['dv:docker/docker-original', 'Docker'], ['dv:git/git-original', 'Git']]],
 ];
+
+const ICONES = {
+  sql: '<path d="M9 11v26c0 2.8 6.7 5 15 5s15-2.2 15-5V11" fill="#2f6fb3"/><path d="M9 20c0 2.8 6.7 5 15 5s15-2.2 15-5M9 29c0 2.8 6.7 5 15 5s15-2.2 15-5" fill="none" stroke="#9cc3f2" stroke-width="1.6"/><ellipse cx="24" cy="11" rx="15" ry="5" fill="#6aa7ee"/>',
+  excel: '<rect x="17" y="7" width="25" height="34" rx="3" fill="#33C481"/><path d="M30 7h9a3 3 0 0 1 3 3v31H30z" fill="#21A366"/><rect x="6" y="13" width="22" height="22" rx="3" fill="#107C41"/><path d="M11 18h3.4l2.8 4 2.8-4h3.4l-4.5 6 4.5 6H20l-2.8-4-2.8 4H11l4.5-6z" fill="#fff"/>',
+  powerbi: '<rect x="29" y="6" width="9" height="36" rx="2.5" fill="#E6AD10"/><rect x="19.5" y="15" width="9" height="27" rx="2.5" fill="#F2C811"/><rect x="10" y="24" width="9" height="18" rx="2.5" fill="#F8DA59"/>',
+  dax: '<rect x="5" y="12" width="38" height="24" rx="5" fill="#F2C811"/><text x="24" y="28.5" font-family="JetBrains Mono,monospace" font-weight="700" text-anchor="middle" font-size="12.5" fill="#1d1d1b">DAX</text>',
+  tableau: '<path d="M22.3 13h3.4v9.3h9.3v3.4h-9.3v9.3h-3.4v-9.3h-9.3v-3.4h9.3z" fill="#E97627"/><path d="M22.9 1.5h2.2v4.4h4.4v2.2h-4.4v4.4h-2.2v-4.4h-4.4v-2.2h4.4z" fill="#C72037"/><path d="M22.9 35.5h2.2v4.4h4.4v2.2h-4.4v4.4h-2.2v-4.4h-4.4v-2.2h4.4z" fill="#5B6591"/><path d="M5.9 18.5h2.2v4.4h4.4v2.2h-4.4v4.4h-2.2v-4.4h-4.4v-2.2h4.4z" fill="#59879B"/><path d="M39.9 18.5h2.2v4.4h4.4v2.2h-4.4v4.4h-2.2v-4.4h-4.4v-2.2h4.4z" fill="#0F9CD2"/><path d="M11.2 8.4h1.6v2.8h2.8v1.6h-2.8v2.8h-1.6v-2.8h-2.8v-1.6h2.8z" fill="#EB912B"/><path d="M35.2 8.4h1.6v2.8h2.8v1.6h-2.8v2.8h-1.6v-2.8h-2.8v-1.6h2.8z" fill="#EB912B"/><path d="M11.2 32.4h1.6v2.8h2.8v1.6h-2.8v2.8h-1.6v-2.8h-2.8v-1.6h2.8z" fill="#EB912B"/><path d="M35.2 32.4h1.6v2.8h2.8v1.6h-2.8v2.8h-1.6v-2.8h-2.8v-1.6h2.8z" fill="#EB912B"/>',
+  xgboost: '<text x="24" y="27" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="17" fill="#189FDD">XGB</text><text x="24" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" letter-spacing="1.5" fill="#55575c">BOOST</text>',
+  dbt: '<text x="24" y="31" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="21" fill="#FF694B">dbt</text>',
+  apex: '<rect x="5" y="12" width="38" height="24" rx="5" fill="#0176D3"/><text x="24" y="28.5" font-family="JetBrains Mono,monospace" font-weight="700" text-anchor="middle" font-size="12" fill="#fff">Apex</text>',
+  soql: '<rect x="5" y="12" width="38" height="24" rx="5" fill="#032D60"/><text x="24" y="28.5" font-family="JetBrains Mono,monospace" font-weight="700" text-anchor="middle" font-size="12" fill="#fff">SOQL</text>',
+};
 
 const MARQUEE = ['Análise de dados', 'SQL', 'Python', 'Estatística', 'Machine learning', 'Power BI', 'Tableau', 'Salesforce', 'CRM', 'NLP', 'Engenharia de dados'];
 

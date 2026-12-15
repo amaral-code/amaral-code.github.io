@@ -10,9 +10,15 @@ const dois = (n) => String(n).padStart(2, '0');
 // ---------- Ferramentas ----------
 (function montarFerramentas() {
   let n = 0;
-  $('#tools').innerHTML = FERRAMENTAS.flatMap(([cat, itens]) => itens.map(([g, nome, estilo], i) => {
+  const icone = (ref, nome) => {
+    const [fonte, id] = ref.split(':');
+    if (fonte === 'svg') return `<svg viewBox="0 0 48 48" role="img" aria-label="${esc(nome)}">${ICONES[id]}</svg>`;
+    const src = fonte === 'dv' ? `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${id}.svg` : `https://cdn.simpleicons.org/${id}`;
+    return `<img src="${src}" alt="${esc(nome)}" width="44" height="44" loading="lazy">`;
+  };
+  $('#tools').innerHTML = FERRAMENTAS.flatMap(([cat, itens]) => itens.map(([ref, nome], i) => {
     n += 1;
-    return `<div class="tool">${i === 0 ? `<span class="tool__cat">${esc(cat)}</span>` : ''}<span class="tool__n">${dois(n)}</span><span class="tool__g ${estilo || ''}">${esc(g)}</span><span class="tool__name">${esc(nome)}</span></div>`;
+    return `<div class="tool">${i === 0 ? `<span class="tool__cat">${esc(cat)}</span>` : ''}<span class="tool__n">${dois(n)}</span><span class="tool__g">${icone(ref, nome)}</span><span class="tool__name">${esc(nome)}</span></div>`;
   })).join('');
   $('#toolCount').textContent = `${n} ferramentas`;
   const linha = MARQUEE.map((m) => `<span>${esc(m)}</span><b>■</b>`).join('');
@@ -96,9 +102,9 @@ const dois = (n) => String(n).padStart(2, '0');
     w = cv.clientWidth; h = cv.clientHeight;
     cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const n = Math.round(Math.min(70, (w * h) / 16000));
-    // Os pontos ficam do meio para a direita, longe do título.
+    // Os pontos ficam atrás do retrato, à direita, longe do título.
     pts = Array.from({ length: n }, () => ({
-      x: w * (0.35 + Math.random() * 0.65), y: h * (0.08 + Math.random() * 0.8),
+      x: w * (0.58 + Math.random() * 0.42), y: h * (0.08 + Math.random() * 0.8),
       vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
       r: Math.random() < 0.18 ? 2.6 : 1.4, hot: Math.random() < 0.22,
     }));
@@ -107,7 +113,7 @@ const dois = (n) => String(n).padStart(2, '0');
     ctx.clearRect(0, 0, w, h);
     for (const p of pts) {
       if (!calmo) { p.x += p.vx; p.y += p.vy; }
-      if (p.x < w * 0.3 || p.x > w) p.vx *= -1;
+      if (p.x < w * 0.56 || p.x > w) p.vx *= -1;
       if (p.y < 0 || p.y > h) p.vy *= -1;
     }
     for (let i = 0; i < pts.length; i++) {
