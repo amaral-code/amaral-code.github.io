@@ -645,3 +645,43 @@ a.cert:hover .cert__go { color: var(--red); }
 @keyframes aceno { from { transform: rotate(-30deg); } to { transform: rotate(25deg); } }
 @keyframes mato { from { transform: skewX(-4deg); } to { transform: skewX(4deg); } }
 @keyframes pagina { 0%, 70% { transform: scaleX(1); } 85% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+
+/* ---------- Rodada 4: gente andando, aldeia, toca e cutscene ---------- */
+.fl-vai { animation: vai 10s ease-in-out infinite alternate; }
+.fl-vira { transform-box: fill-box; transform-origin: center; animation: vira 10s steps(1) infinite; }
+@keyframes vai { from { transform: translateX(0); } to { transform: translateX(var(--d, 40px)); } }
+/* Vai e volta: na ida olha para a direita, na volta para a esquerda. */
+@keyframes vira { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+.fl-vira { animation-duration: calc(var(--dur, 10s) * 2); }
+.fl-fumaca { animation: fumaca 2.7s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes fumaca { from { transform: translate(0, 0) scale(.6); opacity: .9; } to { transform: translate(3px, -12px) scale(1.8); opacity: 0; } }
+.fl-rabo { transform-box: fill-box; transform-origin: bottom right; animation: aceno .25s ease-in-out infinite alternate; }
+.fl-passaro--4 { animation-delay: -2s; animation-duration: 15s; }
+.tela--floresta { transition: opacity .35s; }
+
+.fl__zoom { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(circle at 72.5% 60%, transparent 0 18%, rgba(20, 10, 4, .55) 55%, rgba(20, 10, 4, .92) 85%),
+    repeating-conic-gradient(from var(--giro, 0deg) at 72.5% 60%, rgba(255, 247, 214, .55) 0 1.5deg, transparent 1.5deg 12deg);
+  -webkit-mask: radial-gradient(circle at 72.5% 60%, transparent 0 12%, #000 40%); mask: radial-gradient(circle at 72.5% 60%, transparent 0 12%, #000 40%); }
+.fl__puf { position: absolute; left: 72.5%; top: 60%; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.fl__puf i { position: absolute; width: 9px; height: 9px; margin: -4.5px; background: #FCD34D; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.fl__puf i:nth-child(1) { transform: rotate(0deg) translateY(calc(var(--r) * -1)); }
+.fl__puf i:nth-child(2) { transform: rotate(60deg) translateY(calc(var(--r) * -1)); background: #fff; }
+.fl__puf i:nth-child(3) { transform: rotate(120deg) translateY(calc(var(--r) * -1)); }
+.fl__puf i:nth-child(4) { transform: rotate(180deg) translateY(calc(var(--r) * -1)); background: #fff; }
+.fl__puf i:nth-child(5) { transform: rotate(240deg) translateY(calc(var(--r) * -1)); }
+.fl__puf i:nth-child(6) { transform: rotate(300deg) translateY(calc(var(--r) * -1)); background: #fff; }
+
+/* Toca: madeira com anéis, janela redonda com a árvore lá fora e feixe de luz */
+.tela--toca { padding-top: 14px; gap: 6px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 214, 140, .35), transparent 55%),
+    repeating-radial-gradient(ellipse at 50% 16%, transparent 0 13px, rgba(0, 0, 0, .13) 14px 15px, transparent 16px 22px),
+    radial-gradient(circle at 50% 22%, #8A5530 0%, #5A341A 48%, #2E1B0E 100%); }
+.tc__janela { width: 128px; height: 128px; border: 0; background: none; box-shadow: none; border-radius: 0; flex: none; position: relative; z-index: 1; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+.tc__feixe { position: absolute; left: 50%; top: 70px; width: 210px; height: 380px; margin-left: -105px; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(rgba(253, 230, 138, .5), rgba(253, 230, 138, 0) 85%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); animation: feixe 3.2s ease-in-out infinite alternate; }
+@keyframes feixe { from { opacity: .55; } to { opacity: 1; } }
+.tc__rot, .tc__titulo, .tc__q { position: relative; z-index: 1; }

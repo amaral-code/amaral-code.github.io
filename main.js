@@ -182,7 +182,7 @@ new IntersectionObserver((entradas, obs) => {
 (function tour() {
   const tour = $('#tour'); const passos = $$('.passo'); const N = passos.length;
   const phone = $('.palco .phone'); const sagui = $('#sagui'); const trilha = $('#trilha');
-  const POSE = { acena: 'assets/sagui-acena.png', corre: 'assets/sagui-corre.png', sobe: 'assets/sagui-sobe.png', festa: 'assets/sagui-comemora.png' };
+  const POSE = { acena: 'assets/sagui-acena.png', corre: 'assets/sagui-corre.png', pisa: 'assets/sagui-pisa.png', sobe: 'assets/sagui-sobe.png', festa: 'assets/sagui-comemora.png' };
   const MEIO_DA_TRILHA = trilha.getTotalLength() * 0.5; // do pé da árvore feita ao pé da árvore da vez
   const PE = { x: 174, y: 329 }; const TOCA = { x: 174, y: 281 }; const TAM = 40;
   const EMAIL = 'aluno@mentornoturno.app';
@@ -192,7 +192,8 @@ new IntersectionObserver((entradas, obs) => {
 
   sagui.setAttribute('x', -TAM / 2); sagui.setAttribute('y', -TAM);
   const pose = (p) => { if (p !== poseAtual) { sagui.setAttribute('href', POSE[p]); poseAtual = p; } };
-  const por = (x, y, espelho, escala = 1) => sagui.setAttribute('transform', `translate(${x} ${y}) scale(${espelho ? -escala : escala} ${escala})`);
+  const por = (x, y, espelho, escala = 1, giro = 0) => sagui.setAttribute('transform', `translate(${x} ${y}) scale(${espelho ? -escala : escala} ${escala}) rotate(${giro})`);
+  const poeira = $('#poeira');
   const mostra = (el, sim) => el.classList.toggle('on', sim);
 
   function login(passo, t) {
@@ -219,10 +220,24 @@ new IntersectionObserver((entradas, obs) => {
       else {
         const l = correr * MEIO_DA_TRILHA; const p = trilha.getPointAtLength(l);
         const adiante = trilha.getPointAtLength(Math.min(MEIO_DA_TRILHA, l + 2));
-        pose(correr < 1 ? 'corre' : 'acena');
-        por(p.x, p.y - Math.abs(Math.sin(l / 10)) * 5, adiante.x < p.x);
+        const esquerda = adiante.x < p.x;
+        if (correr === 1) { pose('acena'); por(p.x, p.y, false); poeira.setAttribute('opacity', '0'); }
+        else {
+          // Galope de sagui, nas quatro patas: um salto esticado e uma
+          // pisada encolhida a cada PASSO, corpo deitado para a frente e
+          // poeira saindo de cada pisada (as duas poses de corrida da arte).
+          const PASSO = 10; const k = l % (2 * PASSO); const noAr = k < PASSO;
+          pose(noAr ? 'corre' : 'pisa');
+          const salto = noAr ? Math.sin((k / PASSO) * Math.PI) * 7 : 0;
+          por(p.x, p.y - salto, esquerda, 1, noAr ? 16 : 6);
+          const pe = trilha.getPointAtLength(l - k + PASSO);
+          poeira.setAttribute('transform', `translate(${pe.x} ${pe.y}) scale(${esquerda ? -1 : 1} 1)`);
+          poeira.setAttribute('opacity', noAr ? '0' : String(1 - (k - PASSO) / PASSO));
+        }
       }
+      if (correr === 0) poeira.setAttribute('opacity', '0');
     } else if (passo === 3) {
+      poeira.setAttribute('opacity', '0');
       // Sobe o tronco (um braço de cada vez), acena na porta e mergulha.
       const subir = fase(t, 0, 0.4); const mergulho = fase(t, 0.55, 0.7);
       if (t < 0.4) pose('sobe'), por(PE.x - 14, PE.y + (TOCA.y + TAM / 2 - PE.y) * subir, Math.floor(subir * 6) % 2 === 1);
@@ -231,6 +246,18 @@ new IntersectionObserver((entradas, obs) => {
       zoom = 1 + 7 * Math.pow(fase(t, 0.68, 1), 2);
     }
     mundo.style.transform = `scale(${zoom})`;
+    // Cutscene: a tela escurece nas bordas, linhas de velocidade puxam o
+    // olho para o buraco e um "puf" de estrelas marca a entrada do sagui.
+    const z = passo === 3 ? fase(t, 0.62, 1) : 0;
+    const zoomEl = $('#flZoom');
+    zoomEl.style.opacity = String(z);
+    zoomEl.style.setProperty('--giro', `${z * 40}deg`);
+    const puf = passo === 3 ? fase(t, 0.64, 0.8) : 0;
+    $('#flPuf').style.opacity = puf > 0 && puf < 1 ? String(1 - puf) : '0';
+    $('#flPuf').style.setProperty('--r', `${6 + puf * 26}px`);
+    // Treme de leve no começo do zoom, no máximo 3 px.
+    const treme = passo === 3 && t > 0.68 && t < 0.8 && !calmo ? Math.sin(t * 900) * 3 * (1 - fase(t, 0.68, 0.8)) : 0;
+    $('#telaFloresta').style.transform = `translate(${treme}px, ${treme * 0.6}px)`;
     mostra($('#flFala'), passo === 3 && t >= 0.4 && t < 0.56);
     $('#brilhoToca').setAttribute('opacity', passo === 3 ? String(0.4 + 0.6 * Math.abs(Math.sin(t * 12))) : '0');
     mostra($('#flCansaco'), passo === 2 && t > 0.05 && t < 0.9);
@@ -247,9 +274,7 @@ new IntersectionObserver((entradas, obs) => {
     mostra($('#tcOk'), passo === 4 && t > 0.5);
   }
 
-  function quadro() {
-    const r = tour.getBoundingClientRect();
-    const total = lim(-r.top / Math.max(1, r.height - innerHeight));
+  function quadro(total) {
     const x = Math.min(N - 0.0001, total * N);
     const passo = Math.floor(x); const t = x - passo;
     if (passo !== ativo) {
@@ -268,10 +293,20 @@ new IntersectionObserver((entradas, obs) => {
     const giro = calmo ? 'rotate(-2deg)' : `rotateY(${-12 + 24 * total}deg) rotate(${-3 + 6 * total}deg)`;
     phone.style.transform = `perspective(1400px) scale(${escala}) ${giro}`;
   }
-  let pedido = false;
-  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(() => { pedido = false; quadro(); }); } }, { passive: true });
-  addEventListener('resize', quadro);
-  quadro();
+  // Rolagem suave: a roda do mouse anda aos saltos, então a animação
+  // persegue o ponto da rolagem em vez de pular junto com ela.
+  let alvo = 0; let atual = 0; let rodando = false;
+  const medir = () => { const r = tour.getBoundingClientRect(); return lim(-r.top / Math.max(1, r.height - innerHeight)); };
+  function seguir() {
+    atual += (alvo - atual) * (calmo ? 1 : 0.14);
+    if (Math.abs(alvo - atual) < 0.0004) atual = alvo;
+    quadro(atual);
+    if (atual !== alvo) requestAnimationFrame(seguir); else rodando = false;
+  }
+  const pedir = () => { alvo = medir(); if (!rodando) { rodando = true; requestAnimationFrame(seguir); } };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', () => quadro(atual));
+  alvo = atual = medir(); quadro(atual);
 })();
 
 // ---------- Formulário: sem servidor, abre o e-mail com a mensagem pronta ----------
