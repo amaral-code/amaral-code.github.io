@@ -175,79 +175,94 @@ new IntersectionObserver((entradas, obs) => {
   });
 }, { threshold: 0.4 }).observe($('#stats'));
 
-// ---------- Mentor Noturno: o celular segue a rolagem ----------
-// Cada passo tem um progresso de 0 a 1 enquanto cruza o meio da tela.
-// O índice de sobrecarga sobe no passo 2 e cai no 3 (o plano encolhe);
-// no 4, o sagui corre pela trilha e sobe até a toca da árvore da vez.
-(function passos() {
-  const passos = $$('.step'); const telas = $$('.view');
-  const phone = $('.phone'); const num = $('#stageNum'); const barra = $('.meter i');
-  const sagui = $('#sagui'); const trilha = $('#trilha');
+// ---------- Mentor Noturno: a seção fica presa e só o celular muda ----------
+// A seção é alta (um trecho de rolagem por passo), mas o conteúdo fica
+// preso na tela: a rolagem vira o progresso da animação, de 0 a 1.
+// Login, floresta, subida até a toca, zoom no buraco e a missão abrindo.
+(function tour() {
+  const tour = $('#tour'); const passos = $$('.passo'); const N = passos.length;
+  const phone = $('.palco .phone'); const sagui = $('#sagui'); const trilha = $('#trilha');
   const POSE = { acena: 'assets/sagui-acena.png', corre: 'assets/sagui-corre.png', sobe: 'assets/sagui-sobe.png', festa: 'assets/sagui-comemora.png' };
-  // Na trilha, o primeiro trecho vai do pé da árvore feita ao pé da árvore da vez.
-  const FIM_DO_TRECHO = trilha.getTotalLength() * 0.5;
-  const TOCA = { x: 174, y: 281 }; const PE = { x: 174, y: 329 };
-  const TAM = 40;
-  let ativo = -1; let poseAtual = '';
-
+  const MEIO_DA_TRILHA = trilha.getTotalLength() * 0.5; // do pé da árvore feita ao pé da árvore da vez
+  const PE = { x: 174, y: 329 }; const TOCA = { x: 174, y: 281 }; const TAM = 40;
+  const EMAIL = 'aluno@mentornoturno.app';
   const lim = (v) => Math.min(1, Math.max(0, v));
   const fase = (t, a, b) => lim((t - a) / (b - a));
-  const pose = (p) => { if (p !== poseAtual) { sagui.setAttribute('href', POSE[p]); poseAtual = p; } };
-  const posicionar = (x, y, espelho) => {
-    sagui.setAttribute('transform', `translate(${x} ${y})${espelho ? ' scale(-1 1)' : ''}`);
-  };
+  let poseAtual = ''; let ativo = -1;
 
-  function floresta(t) {
-    const correr = fase(t, 0.12, 0.5); const subir = fase(t, 0.55, 0.85);
-    if (t < 0.12) { pose('acena'); const p = trilha.getPointAtLength(0); posicionar(p.x, p.y, false); }
-    else if (t < 0.55) {
-      const l = correr * FIM_DO_TRECHO; const p = trilha.getPointAtLength(l);
-      const adiante = trilha.getPointAtLength(Math.min(FIM_DO_TRECHO, l + 2));
-      // Pulinho do galope: sobe e desce duas vezes por trecho de 20 px.
-      const salto = Math.abs(Math.sin(l / 10)) * 5;
-      pose('corre'); posicionar(p.x, p.y - salto, adiante.x < p.x);
-    } else if (t < 0.85) {
-      // A escalada alterna o espelho: um braço de cada vez, como no app.
-      const y = PE.y + (TOCA.y + TAM / 2 - PE.y) * subir;
-      pose('sobe'); posicionar(PE.x - 14, y, Math.floor(subir * 6) % 2 === 1);
-    } else { pose('festa'); posicionar(TOCA.x - 14, TOCA.y + TAM / 2, false); }
-    $('#arvoreDaVez').textContent = t < 0.55 ? 'Árvore 1 de 3 feita' : 'Árvore 2 de 3';
-    $('#missao').classList.toggle('on', t >= 0.85);
-  }
-  // O sagui é desenhado com o pé no ponto: a imagem fica acima e centrada.
   sagui.setAttribute('x', -TAM / 2); sagui.setAttribute('y', -TAM);
+  const pose = (p) => { if (p !== poseAtual) { sagui.setAttribute('href', POSE[p]); poseAtual = p; } };
+  const por = (x, y, espelho, escala = 1) => sagui.setAttribute('transform', `translate(${x} ${y}) scale(${espelho ? -escala : escala} ${escala})`);
+  const mostra = (el, sim) => el.classList.toggle('on', sim);
 
-  function ativar(i) {
-    if (i === ativo) return; ativo = i;
-    passos.forEach((p, k) => p.classList.toggle('on', k === i));
-    telas.forEach((t, k) => t.classList.toggle('on', k === i));
-    $('#stepNum').textContent = dois(i + 1);
+  function login(passo, t) {
+    // Passo 1: a tela parada. Passo 2: digita e-mail, senha e toca em Entrar.
+    const k = passo === 0 ? 0 : t;
+    const nEmail = Math.round(EMAIL.length * fase(k, 0.05, 0.45));
+    const nSenha = Math.round(8 * fase(k, 0.5, 0.72));
+    $('#lgEmail').textContent = EMAIL.slice(0, nEmail);
+    $('#lgSenha').textContent = '•'.repeat(nSenha);
+    mostra($('#lgCursorE'), k > 0.02 && k < 0.47);
+    mostra($('#lgCursorS'), k >= 0.47 && k < 0.74);
+    mostra($('#lgBtn'), k >= 0.78);
+    const entrou = k >= 0.86;
+    $('#lgSagui').src = entrou ? 'assets/sagui-comemora.png' : 'assets/sagui-oi.png';
+    $('#lgBalao').textContent = entrou ? 'Boa! Vamos para a floresta.' : 'Oi! Eu sou o sagui. Bora estudar pro ENEM?';
+  }
+
+  function floresta(passo, t) {
+    const mundo = $('#flMundo'); let zoom = 1;
+    if (passo === 2) {
+      // Chega na Central e corre da árvore feita até a da vez.
+      const correr = fase(t, 0.3, 0.95);
+      if (correr === 0) { pose('acena'); const p = trilha.getPointAtLength(0); por(p.x, p.y, false); }
+      else {
+        const l = correr * MEIO_DA_TRILHA; const p = trilha.getPointAtLength(l);
+        const adiante = trilha.getPointAtLength(Math.min(MEIO_DA_TRILHA, l + 2));
+        pose(correr < 1 ? 'corre' : 'acena');
+        por(p.x, p.y - Math.abs(Math.sin(l / 10)) * 5, adiante.x < p.x);
+      }
+    } else if (passo === 3) {
+      // Sobe o tronco (um braço de cada vez), acena na porta e mergulha.
+      const subir = fase(t, 0, 0.4); const mergulho = fase(t, 0.55, 0.7);
+      if (t < 0.4) pose('sobe'), por(PE.x - 14, PE.y + (TOCA.y + TAM / 2 - PE.y) * subir, Math.floor(subir * 6) % 2 === 1);
+      else if (t < 0.55) pose('acena'), por(TOCA.x - 14, TOCA.y + TAM / 2, false);
+      else pose('festa'), por(TOCA.x - 14 + 14 * mergulho, TOCA.y + TAM / 2 - 6 * mergulho, false, 1 - mergulho);
+      zoom = 1 + 7 * Math.pow(fase(t, 0.68, 1), 2);
+    }
+    mundo.style.transform = `scale(${zoom})`;
+    mostra($('#flFala'), passo === 3 && t >= 0.4 && t < 0.56);
+    $('#brilhoToca').setAttribute('opacity', passo === 3 ? String(0.4 + 0.6 * Math.abs(Math.sin(t * 12))) : '0');
+    mostra($('#flCansaco'), passo === 2 && t > 0.05 && t < 0.9);
+    mostra($('#missao'), passo === 2 && t > 0.9);
+    $('#arvoreDaVez').textContent = passo === 2 && t < 0.95 ? '1 de 3 feita' : 'Árvore 2 de 3';
+  }
+
+  function toca(passo, t) {
+    // O círculo cresce do buraco da toca (72% x 60% da tela) até cobrir tudo.
+    const abre = passo === 3 ? fase(t, 0.78, 1) : passo > 3 ? 1 : 0;
+    $('#telaToca').style.clipPath = `circle(${abre * 120}% at 72.5% 60%)`;
+    mostra($('#tcTitulo'), passo === 4 || abre > 0.6);
+    mostra($('#tcV'), passo === 4 && t > 0.35);
+    mostra($('#tcOk'), passo === 4 && t > 0.5);
   }
 
   function quadro() {
-    // No celular o aparelho ocupa o topo: o passo é lido abaixo dele.
-    const meio = innerHeight * (matchMedia('(max-width: 860px)').matches ? 0.8 : 0.5);
-    // O último passo termina quando o celular deixa de ficar preso (o fim
-    // da seção chega ao pé dele), senão a subida acabaria fora da tela.
-    const pePalco = $('.stage').getBoundingClientRect().bottom;
-    const prog = passos.map((p, k) => {
-      const r = p.getBoundingClientRect();
-      const fim = k === passos.length - 1 ? r.height - Math.max(0, pePalco - meio) : r.height;
-      return lim((meio - r.top) / Math.max(1, fim));
-    });
-    let i = prog.findIndex((t) => t < 1); if (i < 0) i = passos.length - 1;
-    ativar(i);
-    // Sobrecarga: 0 no check-in, sobe até 72 e cai para 35 com o plano leve.
-    const indice = i === 0 ? 0 : i === 1 ? 72 * fase(prog[1], 0.1, 0.8) : i === 2 ? 72 - 37 * fase(prog[2], 0.1, 0.7) : 35;
-    num.textContent = `${Math.round(indice)}%`;
-    barra.style.width = `${indice}%`;
-    if (i === 1) $(".big").textContent = Math.round(indice);
-    num.parentElement.classList.toggle('alto', indice > 60);
-    floresta(calmo ? 1 : prog[3]);
-    // O celular gira devagar de um lado para o outro ao longo da seção.
+    const r = tour.getBoundingClientRect();
+    const total = lim(-r.top / Math.max(1, r.height - innerHeight));
+    const x = Math.min(N - 0.0001, total * N);
+    const passo = Math.floor(x); const t = x - passo;
+    if (passo !== ativo) {
+      ativo = passo;
+      passos.forEach((p, k) => p.classList.toggle('on', k === passo));
+      $('#stepNum').textContent = dois(passo + 1);
+    }
+    $('#tourBar').style.width = `${total * 100}%`;
+    mostra($('#telaLogin'), passo <= 1 && !(passo === 1 && t > 0.97));
+    mostra($('#telaFloresta'), passo >= 2 || (passo === 1 && t > 0.97));
+    login(passo, t); floresta(passo, t); toca(passo, t);
     if (!calmo && matchMedia('(min-width: 861px)').matches) {
-      const total = (prog.reduce((s, t) => s + t, 0)) / passos.length;
-      phone.style.transform = `perspective(1200px) rotateY(${-14 + 28 * total}deg) rotate(${-4 + 8 * total}deg)`;
+      phone.style.transform = `perspective(1200px) rotateY(${-12 + 24 * total}deg) rotate(${-3 + 6 * total}deg)`;
     }
   }
   let pedido = false;
