@@ -685,3 +685,8 @@ a.cert:hover .cert__go { color: var(--red); }
   clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); animation: feixe 3.2s ease-in-out infinite alternate; }
 @keyframes feixe { from { opacity: .55; } to { opacity: 1; } }
 .tc__rot, .tc__titulo, .tc__q { position: relative; z-index: 1; }
+
+/* Foto no cartão do Sobre: em preto e branco, ganha cor ao passar o mouse */
+.about__foto { display: block; width: 100%; max-width: 280px; aspect-ratio: 1; object-fit: cover; margin-bottom: 18px; border: 1px solid var(--line); filter: grayscale(1) contrast(1.05); transition: filter .5s; }
+.about__card:hover .about__foto { filter: none; }
+@media (hover: none) { .about__foto { filter: none; } }
