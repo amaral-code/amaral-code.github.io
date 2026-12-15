@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miguel Amaral · Cientista de Dados</title>
+  <meta name="description" content="Miguel Amaral, cientista de dados em São Paulo. SQL, Python, machine learning, BI e CRM (Salesforce), com projetos publicados, testes e CI.">
+  <meta property="og:title" content="Miguel Amaral · Cientista de Dados">
+  <meta property="og:description" content="Dados, análise e decisão: SQL, Python, ML, BI e CRM, com número que se explica e teste que prova.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='8' y='50' font-family='Impact,sans-serif' font-size='46' fill='%23f3f3f1'%3EM%3C/text%3E%3Crect x='46' y='42' width='9' height='9' fill='%23e5342e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ NAVEGAÇÃO ============ -->
+<header class="nav" id="nav">
+  <a href="#home" class="nav__logo">MIGUEL<span class="dot">.</span></a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#sobre"><span>01</span>Sobre</a>
+    <a href="#servicos"><span>02</span>Serviços</a>
+    <a href="#projetos"><span>03</span>Projetos</a>
+    <a href="#trajetoria"><span>04</span>Trajetória</a>
+    <a href="#certificacoes"><span>05</span>Certificações</a>
+    <a href="#contato"><span>06</span>Contato</a>
+  </nav>
+  <div class="nav__right">
+    <a href="#contato" class="btn">Fale comigo <span aria-hidden="true">→</span></a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <a href="#sobre"><span>01</span>Sobre</a>
+    <a href="#servicos"><span>02</span>Serviços</a>
+    <a href="#projetos"><span>03</span>Projetos</a>
+    <a href="#trajetoria"><span>04</span>Trajetória</a>
+    <a href="#certificacoes"><span>05</span>Certificações</a>
+    <a href="#contato"><span>06</span>Contato</a>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <canvas id="rede" aria-hidden="true"></canvas>
+  <div class="hero__top mono">
+    <span><span class="red">(00)</span>Miguel Amaral · Cientista de Dados</span>
+    <span>São Paulo / Remoto</span>
+  </div>
+  <h1 class="hero__title" aria-label="Dados. Análise. Decisão.">
+    <span><i>Dados<span class="dot" style="display:inline">.</span></i></span>
+    <span><i>Análise<span class="dot" style="display:inline">.</span></i></span>
+    <span><i>Decisão<span class="dot" style="display:inline">.</span></i></span>
+  </h1>
+  <div class="hero__row">
+    <p>Transformo dados brutos em decisão, do SQL ao modelo em produção, com número que se explica e teste que prova cada resultado.</p>
+    <a href="#contato" class="btn">Fale comigo <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero__foot mono">
+    <span>São Paulo, Brasil</span>
+    <span><span class="pulse"></span>Disponível para estágio em dados</span>
+    <span>Role ↓</span>
+  </div>
+</section>
+
+<!-- ============ 01 SOBRE ============ -->
+<section class="sec" id="sobre">
+  <div class="sec__bar mono"><span><span class="sl">—</span> 01 <span class="sl">/</span> <b>Sobre</b></span><span>Manifesto</span></div>
+  <div class="about">
+    <div class="about__card mono">
+      <b>Miguel Amaral</b>
+      <span>Cientista de dados</span>
+      <span>São Paulo, Brasil</span>
+      <span>SQL · Python · ML · CRM</span>
+      <span>FIAP · Ciência da Computação</span>
+    </div>
+    <p class="manifesto" id="manifesto">Trato dado como quem resolve <em>problema</em> de <em>negócio:</em> começo pela pergunta, meço o que importa e mostro a conta. <em>SQL,</em> <em>Python</em> e estatística de verdade, com <em>IA</em> onde ela resolve e não onde enfeita. O resultado é <em>análise</em> que aguenta auditoria e painel que as pessoas de fato usam.</p>
+  </div>
+  <div class="stats" id="stats">
+    <div class="stats__label mono">Em números</div>
+    <div class="stat"><div class="stat__n"><span data-to="50">0</span><em>+</em></div><div class="stat__l mono">Projetos publicados</div></div>
+    <div class="stat"><div class="stat__n"><span data-to="800">0</span><em>+</em></div><div class="stat__l mono">Commits no GitHub</div></div>
+    <div class="stat"><div class="stat__n"><span data-to="28">0</span></div><div class="stat__l mono">Certificados</div></div>
+    <div class="stat"><div class="stat__n"><span data-to="4">0</span></div><div class="stat__l mono">Prêmios em competições</div></div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section class="sec" id="stack">
+  <div class="sec__bar mono"><span><span class="sl">—</span> 02 <span class="sl">/</span> <b>Stack</b></span><span id="toolCount">Ferramentas</span></div>
+  <div class="sec__head">
+    <h2 class="title rv">Ferramentas<br>do ofício<span class="r">.</span></h2>
+    <p class="rv">O que uso no dia a dia para levar dado do arquivo bruto à decisão: análise, engenharia, modelos, CRM e nuvem.</p>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee"></div>
+  </div>
+  <div class="tools" id="tools"></div>
+
+  <div class="sec__head skills__head">
+    <h3 class="title title--sm rv">O que eu sei<br>fazer<span class="r">.</span></h3>
+    <p class="rv">Ferramenta é meio. Abaixo, as técnicas que eu domino em cada área e o projeto público onde dá para conferir cada uma.</p>
+  </div>
+  <div class="skills" id="skills"></div>
+</section>
+
+<!-- ============ 02 SERVIÇOS ============ -->
+<section class="sec" id="servicos">
+  <div class="sec__bar mono"><span><span class="sl">—</span> 03 <span class="sl">/</span> <b>Serviços</b></span><span>(05)</span></div>
+  <div class="sec__head">
+    <h2 class="title rv">O que eu<br>entrego<span class="r">.</span></h2>
+    <p class="rv">Da pergunta de negócio ao painel, ao modelo e ao CRM. E palco para compartilhar o que aprendi no caminho.</p>
+  </div>
+
+  <div class="cards">
+    <!-- 01 Análise de dados -->
+    <article class="card rv">
+      <div class="card__art">
+        <span class="card__tag">(01)</span>
+        <div class="art-sql">
+          <div class="art-sql__bar"><i></i><i></i><i></i></div>
+<pre><b>WITH</b> veranico <b>AS</b> (
+  <b>SELECT</b> municipio, <u>dias_secos</u>
+  <b>FROM</b> clima <b>WHERE</b> chuva &lt; 1
+)
+<b>SELECT</b> faixa, <u>quebra_pct</u> ...</pre>
+          <div class="art-sql__res"><i style="height:18%"></i><i style="height:30%"></i><i style="height:34%"></i><i style="height:66%"></i><i class="hot" style="height:92%"></i></div>
+        </div>
+        <span class="card__big">01</span>
+      </div>
+      <div class="card__body">
+        <h3>Análise de dados</h3>
+        <p>Pergunta de negócio respondida em SQL e Python, com dados públicos de verdade, checagem de qualidade e cada número recalculado por fora.</p>
+        <div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Python</span><span>Estatística</span></div>
+        <a class="card__ex" href="https://github.com/amaral-code/safra-clima-sql" target="_blank" rel="noopener">Ex.: safra x clima ↗</a>
+      </div>
+    </article>
+
+    <!-- 02 CRM -->
+    <article class="card rv">
+      <div class="card__art">
+        <span class="card__tag">(02)</span>
+        <div class="art-crm">
+          <div class="art-crm__col"><span>Lead</span><i></i><i></i><i></i><i></i></div>
+          <div class="art-crm__col"><span>Qualif.</span><i></i><i class="hot"></i><i></i></div>
+          <div class="art-crm__col"><span>Proposta</span><i></i><i></i></div>
+          <div class="art-crm__col"><span>Ganho</span><i></i></div>
+        </div>
+        <span class="card__big">02</span>
+      </div>
+      <div class="card__body">
+        <h3>CRM e Salesforce</h3>
+        <p>Sales Cloud e Service Cloud em código: campos, regras, Flows, segurança por papel e migração de dados com conferência centavo a centavo.</p>
+        <div class="chips"><span>Sales Cloud</span><span>Service Cloud</span><span>Flow</span><span>Bulk API</span></div>
+        <a class="card__ex" href="https://github.com/amaral-code/crm-data-migration" target="_blank" rel="noopener">Ex.: migração de 14.320 registros ↗</a>
+      </div>
+    </article>
+
+    <!-- 03 SaaS -->
+    <article class="card rv">
+      <div class="card__art">
+        <span class="card__tag">(03)</span>
+        <div class="art-saas">
+          <div class="art-saas__k">NRR · 12 MESES</div>
+          <div class="art-saas__v">89,2%</div>
+          <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="#2e2e2c"><rect x="8" y="78" width="26" height="42"/><rect x="48" y="66" width="26" height="54"/><rect x="88" y="70" width="26" height="50"/><rect x="128" y="54" width="26" height="66"/><rect x="168" y="44" width="26" height="76"/><rect x="208" y="34" width="26" height="86"/></g>
+            <rect x="248" y="14" width="26" height="106" fill="#e5342e"/>
+            <polyline points="21,70 61,60 101,63 141,46 181,36 221,26 261,8" fill="none" stroke="#e5342e" stroke-width="2"/>
+          </svg>
+        </div>
+        <span class="card__big">03</span>
+      </div>
+      <div class="card__body">
+        <h3>Análise de SaaS</h3>
+        <p>Métricas de receita recorrente de ponta a ponta: MRR, churn, NRR, LTV, CAC, coortes e forecast, em SQL e em painel.</p>
+        <div class="chips"><span>MRR</span><span>Churn</span><span>LTV / CAC</span><span>Power BI</span></div>
+        <a class="card__ex" href="https://github.com/amaral-code/powerbi-revops-kpis" target="_blank" rel="noopener">Ex.: painel de RevOps ↗</a>
+      </div>
+    </article>
+
+    <!-- 04 ML e IA -->
+    <article class="card rv">
+      <div class="card__art">
+        <span class="card__tag">(04)</span>
+        <div class="art-ml">
+          <svg viewBox="0 0 320 240" aria-hidden="true">
+            <g stroke="#3a3a38" stroke-width="1">
+              <line x1="40" y1="50" x2="160" y2="40"/><line x1="40" y1="50" x2="160" y2="120"/><line x1="40" y1="120" x2="160" y2="40"/><line x1="40" y1="120" x2="160" y2="120"/><line x1="40" y1="120" x2="160" y2="200"/><line x1="40" y1="190" x2="160" y2="120"/><line x1="40" y1="190" x2="160" y2="200"/>
+              <line x1="160" y1="40" x2="270" y2="120"/><line x1="160" y1="200" x2="270" y2="120"/>
+            </g>
+            <line x1="40" y1="50" x2="160" y2="120" stroke="#e5342e" stroke-width="1.6"/>
+            <line x1="160" y1="120" x2="270" y2="120" stroke="#e5342e" stroke-width="1.6"/>
+            <g fill="#0a0a0a" stroke="#cfcfcb" stroke-width="1.4">
+              <rect x="30" y="40" width="20" height="20"/><rect x="30" y="110" width="20" height="20"/><rect x="30" y="180" width="20" height="20"/>
+              <rect x="150" y="30" width="20" height="20"/><rect x="150" y="190" width="20" height="20"/>
+            </g>
+            <rect x="150" y="110" width="20" height="20" fill="#e5342e"/>
+            <rect x="254" y="104" width="32" height="32" fill="#0a0a0a" stroke="#e5342e" stroke-width="1.6"/>
+            <text x="270" y="160" fill="#8b8b87" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">AUC 0,716</text>
+            <text x="40" y="225" fill="#8b8b87" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">LEAD</text>
+            <text x="160" y="225" fill="#8b8b87" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SHAP</text>
+          </svg>
+        </div>
+        <span class="card__big">04</span>
+      </div>
+      <div class="card__body">
+        <h3>Machine learning e IA</h3>
+        <p>Modelos com protocolo escrito antes do teste, explicação por SHAP e deploy na AWS. E IA generativa ligada ao que a empresa já usa, como o CRM.</p>
+        <div class="chips"><span>scikit-learn</span><span>XGBoost</span><span>MLflow</span><span>SHAP</span><span>NLP</span></div>
+        <a class="card__ex" href="https://github.com/amaral-code/mlops-lead-scoring-aws" target="_blank" rel="noopener">Ex.: lead scoring em produção ↗</a>
+      </div>
+    </article>
+
+    <!-- 05 Palestras -->
+    <article class="card card--wide rv">
+      <div class="card__art">
+        <span class="card__tag">(05)</span>
+        <div class="art-talk">
+          <div class="art-talk__beam"></div>
+          <div class="badge">
+            <div class="badge__hole"></div>
+            <small>EVENTOS · 2026</small>
+            <strong>SPEAKER</strong>
+            <small>MIGUEL AMARAL</small>
+            <div class="badge__foot">PITCH · PAINEL · WORKSHOP</div>
+          </div>
+        </div>
+        <span class="card__big">05</span>
+      </div>
+      <div class="card__body">
+        <h3>Palestras e eventos</h3>
+        <p>Já apresentei no palco do Hackathon Gemini for Education e no telão do Inteli Camp. Convide-me para falar de dados, IA aplicada a educação e carreira em tecnologia começando cedo.</p>
+        <div class="chips"><span>Palestras</span><span>Painéis</span><span>Workshops</span><span>Hackathons</span></div>
+        <a class="btn card__cta" href="https://www.linkedin.com/in/miguel-amaral-41a51b284/" target="_blank" rel="noopener">Convidar para um evento <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 03 PRODUTO: MENTOR NOTURNO ============ -->
+<section class="sec" id="produto">
+  <div class="sec__bar mono"><span><span class="sl">—</span> 04 <span class="sl">/</span> <b>Produto</b></span><span>1º lugar · Hackathon Gemini</span></div>
+  <div class="prod__intro">
+    <h2 class="title rv">Do dado<br><span class="r">ao cuidado.</span></h2>
+    <div class="rv">
+      <span class="mono"><b>Mentor Noturno</b> · produto próprio · campeão do Hackathon Gemini for Education</span>
+      <p>Plataforma de estudos para o ENEM pensada para quem estuda à noite depois de trabalhar. Cruza sono, trabalho e humor para medir a sobrecarga do aluno e ajusta o plano do dia antes que o cansaço vire evasão. Nasceu no hackathon do Inteli e da Medicina USP, em parceria com o Google, e virou produto: web e app mobile.</p>
+    </div>
+  </div>
+
+  <div class="prod">
+    <div class="steps" id="steps">
+      <div class="step on" data-step="0">
+        <span class="mono">Passo 01</span>
+        <h3>Sono, trabalho<br>e humor</h3>
+        <p>O aluno conta como chegou: quantas horas dormiu, se trabalhou hoje e como está. Leva dez segundos e vira dado.</p>
+      </div>
+      <div class="step" data-step="1">
+        <span class="mono">Passo 02</span>
+        <h3>Índice de<br>cansaço</h3>
+        <p>Os sinais viram um índice de sobrecarga. Professor e escola veem a turma no agregado, nunca a conversa de ninguém.</p>
+      </div>
+      <div class="step" data-step="2">
+        <span class="mono">Passo 03</span>
+        <h3>Plano que<br>se adapta</h3>
+        <p>Com risco alto, o plano encolhe: microrrevisão de 5 minutos e apoio emocional no lugar de mais uma lista de exercícios.</p>
+      </div>
+      <div class="step step--long" data-step="3">
+        <span class="mono">Passo 04</span>
+        <h3>A floresta<br>do dia</h3>
+        <p>Cada tarefa do plano vira uma árvore. O sagui corre pelo caminho, sobe até a toca e lá dentro abre um quiz com questões reais do ENEM. A tarefa só conclui com 60% de acerto: chutar não dá XP.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage__meta mono"><span>Passo <b id="stepNum">01</b> / 04</span><span>Sobrecarga <span class="num" id="stageNum">0%</span></span></div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone__screen">
+          <div class="phone__top"><span>22:47</span><span>Mentor Noturno</span></div>
+          <div class="view on" data-view="0">
+            <h4>Como você chegou hoje?</h4>
+            <div class="pill">Horas de sono <em>5h</em></div>
+            <div class="pill">Trabalhou hoje <em>Sim, 8h</em></div>
+            <div class="pill">Humor <em>Cansado</em></div>
+            <div class="pill" style="border-color:#e5342e;color:#e5342e">Enviar</div>
+          </div>
+          <div class="view" data-view="1">
+            <h4>Índice de cansaço</h4>
+            <div class="big">72</div>
+            <div class="meter"><i></i></div>
+            <div class="pill">Sono abaixo de 6h <em>+28</em></div>
+            <div class="pill">Jornada de trabalho <em>+24</em></div>
+            <div class="pill">Humor baixo <em>+20</em></div>
+          </div>
+          <div class="view" data-view="2">
+            <h4>Plano de hoje, versão leve</h4>
+            <div class="task"><b>✓</b>Check-in feito</div>
+            <div class="task now"><b>5</b>Microrrevisão: Funções, 5 min</div>
+            <div class="task"><b>·</b>Pausa guiada de respiração</div>
+            <div class="task"><b>·</b>Redação fica para amanhã</div>
+            <div class="pill">Falar com alguém <em>CVV 188</em></div>
+          </div>
+          <div class="view view--floresta" data-view="3">
+            <svg class="floresta" viewBox="0 0 240 470" role="img" aria-label="Floresta do dia com três árvores e o sagui">
+              <defs>
+                <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BAE6FD"/><stop offset=".55" stop-color="#E0F2FE"/><stop offset="1" stop-color="#F0FDF4"/></linearGradient>
+                <symbol id="arv-redonda-feita" viewBox="0 0 160 230"><ellipse cx="80" cy="222" rx="64" ry="8" fill="#BBF7D0"/><ellipse cx="82" cy="220" rx="34" ry="4" fill="#86EFAC"/><path d="M26 222 l3 -7 l2 7 M36 223 l2 -5 l2 5 M124 222 l3 -7 l2 7 M134 223 l2 -5 l2 5" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 218 Q50 220 44 224 L66 224 Z" fill="#8B5A2B" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 218 Q110 220 116 224 L94 224 Z" fill="#6B4220" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M72 112 Q58 104 48 88 L54 85 Q63 98 74 104 Z" fill="#8B5A2B" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M88 106 Q102 98 110 82 L116 85 Q107 104 90 114 Z" fill="#6B4220" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 220 C66 212 68 190 69 150 L70 92 L90 92 L91 150 C92 190 94 212 102 220 Z" fill="#8B5A2B" stroke="#14532D" stroke-width="3" stroke-linejoin="round"/><path d="M84 92 L90 92 L91 150 C92 190 94 212 101 219 L88 219 C88 200 86 160 84 92 Z" fill="#6B4220" stroke-linejoin="round"/><path d="M72 96 L75 96 C74 150 73 190 68 214 L65 214 C69 190 71 150 72 96 Z" fill="#A9733D" stroke-linejoin="round"/><path d="M73 102 C72 150 71 190 67 208" fill="none" stroke="#E2B47A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 126 q3 7 0 14 M84 182 q-3 7 0 13 M74 196 q2 5 0 10" fill="none" stroke="#14532D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="44" cy="86" rx="33" ry="33" fill="#14532D"/><ellipse cx="116" cy="86" rx="33" ry="33" fill="#14532D"/><ellipse cx="80" cy="62" rx="51" ry="49" fill="#14532D"/><ellipse cx="80" cy="28" rx="31" ry="29" fill="#14532D"/><ellipse cx="44" cy="86" rx="30" ry="30" fill="#166534"/><ellipse cx="116" cy="86" rx="30" ry="30" fill="#166534"/><ellipse cx="80" cy="62" rx="48" ry="46" fill="#166534"/><ellipse cx="80" cy="28" rx="28" ry="26" fill="#166534"/><ellipse cx="43" cy="81" rx="27" ry="26" fill="#16A34A"/><ellipse cx="115" cy="81" rx="27" ry="26" fill="#16A34A"/><ellipse cx="79" cy="57" rx="45" ry="42" fill="#16A34A"/><ellipse cx="79" cy="23" rx="25" ry="22" fill="#16A34A"/><ellipse cx="33.5" cy="72.5" rx="8.4" ry="6" fill="#4ADE80"/><ellipse cx="105.5" cy="72.5" rx="8.4" ry="6" fill="#4ADE80"/><ellipse cx="63.2" cy="41.3" rx="13.440000000000001" ry="9.200000000000001" fill="#4ADE80"/><ellipse cx="70.2" cy="16.299999999999997" rx="7.840000000000001" ry="5.2" fill="#4ADE80"/><ellipse cx="53" cy="89" rx="3" ry="2" fill="#166534"/><ellipse cx="41" cy="98" rx="3" ry="2" fill="#166534"/><ellipse cx="59" cy="77" rx="3" ry="2" fill="#166534"/><ellipse cx="125" cy="89" rx="3" ry="2" fill="#166534"/><ellipse cx="113" cy="98" rx="3" ry="2" fill="#166534"/><ellipse cx="131" cy="77" rx="3" ry="2" fill="#166534"/><ellipse cx="94.4" cy="66.6" rx="3" ry="2" fill="#166534"/><ellipse cx="75.2" cy="80.4" rx="3" ry="2" fill="#166534"/><ellipse cx="104" cy="48.2" rx="3" ry="2" fill="#166534"/><ellipse cx="88.4" cy="30.6" rx="3" ry="2" fill="#166534"/><ellipse cx="77.2" cy="38.4" rx="3" ry="2" fill="#166534"/><ellipse cx="94" cy="20.2" rx="3" ry="2" fill="#166534"/><circle cx="50" cy="82" r="9" fill="#14532D"/><circle cx="50" cy="82" r="7" fill="#F59E0B"/><circle cx="47.5" cy="79.5" r="2.5" fill="#FDE68A"/><circle cx="110" cy="76" r="9" fill="#14532D"/><circle cx="110" cy="76" r="7" fill="#F59E0B"/><circle cx="107.5" cy="73.5" r="2.5" fill="#FDE68A"/><circle cx="90" cy="40" r="9" fill="#14532D"/><circle cx="90" cy="40" r="7" fill="#F59E0B"/><circle cx="87.5" cy="37.5" r="2.5" fill="#FDE68A"/><circle cx="68" cy="98" r="9" fill="#14532D"/><circle cx="68" cy="98" r="7" fill="#F59E0B"/><circle cx="65.5" cy="95.5" r="2.5" fill="#FDE68A"/><circle cx="34" cy="216" r="3.5" fill="#F472B6"/><circle cx="34" cy="216" r="1.4" fill="#FEF3C7"/><circle cx="128" cy="216" r="3.5" fill="#F472B6"/><circle cx="128" cy="216" r="1.4" fill="#FEF3C7"/><circle cx="118" cy="222" r="3.5" fill="#F472B6"/><circle cx="118" cy="222" r="1.4" fill="#FEF3C7"/><ellipse cx="80" cy="149" rx="16" ry="18" fill="#14532D"/><ellipse cx="80" cy="149" rx="14" ry="16" fill="#C08A52"/><ellipse cx="77" cy="145" rx="10" ry="12" fill="#E2B47A"/><ellipse cx="80" cy="150" rx="11" ry="13" fill="#4A2C17"/><ellipse cx="80" cy="151" rx="9" ry="11" fill="#24150A"/><path d="M65 136 q8 -9 15 -6 q7 -4 15 4" fill="none" stroke="#166534" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arv-pinheiro-feita" viewBox="0 0 160 230"><ellipse cx="80" cy="222" rx="64" ry="8" fill="#BBF7D0"/><ellipse cx="82" cy="220" rx="34" ry="4" fill="#86EFAC"/><path d="M26 222 l3 -7 l2 7 M36 223 l2 -5 l2 5 M124 222 l3 -7 l2 7 M134 223 l2 -5 l2 5" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 218 Q50 220 44 224 L66 224 Z" fill="#8B5A2B" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 218 Q110 220 116 224 L94 224 Z" fill="#6B4220" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M72 112 Q58 104 48 88 L54 85 Q63 98 74 104 Z" fill="#8B5A2B" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M88 106 Q102 98 110 82 L116 85 Q107 104 90 114 Z" fill="#6B4220" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 220 C66 212 68 190 69 150 L70 92 L90 92 L91 150 C92 190 94 212 102 220 Z" fill="#8B5A2B" stroke="#14532D" stroke-width="3" stroke-linejoin="round"/><path d="M84 92 L90 92 L91 150 C92 190 94 212 101 219 L88 219 C88 200 86 160 84 92 Z" fill="#6B4220" stroke-linejoin="round"/><path d="M72 96 L75 96 C74 150 73 190 68 214 L65 214 C69 190 71 150 72 96 Z" fill="#A9733D" stroke-linejoin="round"/><path d="M73 102 C72 150 71 190 67 208" fill="none" stroke="#E2B47A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 126 q3 7 0 14 M84 182 q-3 7 0 13 M74 196 q2 5 0 10" fill="none" stroke="#14532D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 58 Q112 88 144 118 Q80 126 16 118 Q48 88 80 58 Z" fill="#16A34A" stroke="#14532D" stroke-width="3" stroke-linejoin="round"/><path d="M138 114 Q80 122 22 114 Q80 116 138 114 Z" fill="#166534" stroke-linejoin="round"/><path d="M78 68 Q64 80 51.2 92 Q67.2 84 78 68 Z" fill="#4ADE80" stroke-linejoin="round"/><path d="M80 30 Q107 61 134 92 Q80 100 26 92 Q53 61 80 30 Z" fill="#16A34A" stroke="#14532D" stroke-width="3" stroke-linejoin="round"/><path d="M128 88 Q80 96 32 88 Q80 90 128 88 Z" fill="#166534" stroke-linejoin="round"/><path d="M78 40 Q66.5 52 55.7 64 Q69.2 56 78 40 Z" fill="#4ADE80" stroke-linejoin="round"/><path d="M80 4 Q101 34 122 64 Q80 72 38 64 Q59 34 80 4 Z" fill="#16A34A" stroke="#14532D" stroke-width="3" stroke-linejoin="round"/><path d="M116 60 Q80 68 44 60 Q80 62 116 60 Z" fill="#166534" stroke-linejoin="round"/><path d="M78 14 Q69.5 26 61.099999999999994 38 Q71.6 30 78 14 Z" fill="#4ADE80" stroke-linejoin="round"/><circle cx="58" cy="86" r="9" fill="#14532D"/><circle cx="58" cy="86" r="7" fill="#F59E0B"/><circle cx="55.5" cy="83.5" r="2.5" fill="#FDE68A"/><circle cx="104" cy="104" r="9" fill="#14532D"/><circle cx="104" cy="104" r="7" fill="#F59E0B"/><circle cx="101.5" cy="101.5" r="2.5" fill="#FDE68A"/><circle cx="94" cy="52" r="9" fill="#14532D"/><circle cx="94" cy="52" r="7" fill="#F59E0B"/><circle cx="91.5" cy="49.5" r="2.5" fill="#FDE68A"/><circle cx="50" cy="110" r="9" fill="#14532D"/><circle cx="50" cy="110" r="7" fill="#F59E0B"/><circle cx="47.5" cy="107.5" r="2.5" fill="#FDE68A"/><circle cx="34" cy="216" r="3.5" fill="#F472B6"/><circle cx="34" cy="216" r="1.4" fill="#FEF3C7"/><circle cx="128" cy="216" r="3.5" fill="#F472B6"/><circle cx="128" cy="216" r="1.4" fill="#FEF3C7"/><circle cx="118" cy="222" r="3.5" fill="#F472B6"/><circle cx="118" cy="222" r="1.4" fill="#FEF3C7"/><ellipse cx="80" cy="155" rx="16" ry="18" fill="#14532D"/><ellipse cx="80" cy="155" rx="14" ry="16" fill="#C08A52"/><ellipse cx="77" cy="151" rx="10" ry="12" fill="#E2B47A"/><ellipse cx="80" cy="156" rx="11" ry="13" fill="#4A2C17"/><ellipse cx="80" cy="157" rx="9" ry="11" fill="#24150A"/><path d="M65 142 q8 -9 15 -6 q7 -4 15 4" fill="none" stroke="#166534" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arv-nuvem-atual" viewBox="0 0 160 230"><ellipse cx="80" cy="222" rx="64" ry="8" fill="#BBF7D0"/><ellipse cx="82" cy="220" rx="34" ry="4" fill="#86EFAC"/><path d="M26 222 l3 -7 l2 7 M36 223 l2 -5 l2 5 M124 222 l3 -7 l2 7 M134 223 l2 -5 l2 5" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 218 Q50 220 44 224 L66 224 Z" fill="#8B5A2B" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 218 Q110 220 116 224 L94 224 Z" fill="#6B4220" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M72 112 Q58 104 48 88 L54 85 Q63 98 74 104 Z" fill="#8B5A2B" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M88 106 Q102 98 110 82 L116 85 Q107 104 90 114 Z" fill="#6B4220" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 220 C66 212 68 190 69 150 L70 92 L90 92 L91 150 C92 190 94 212 102 220 Z" fill="#8B5A2B" stroke="#14532D" stroke-width="3" stroke-linejoin="round"/><path d="M84 92 L90 92 L91 150 C92 190 94 212 101 219 L88 219 C88 200 86 160 84 92 Z" fill="#6B4220" stroke-linejoin="round"/><path d="M72 96 L75 96 C74 150 73 190 68 214 L65 214 C69 190 71 150 72 96 Z" fill="#A9733D" stroke-linejoin="round"/><path d="M73 102 C72 150 71 190 67 208" fill="none" stroke="#E2B47A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 126 q3 7 0 14 M84 182 q-3 7 0 13 M74 196 q2 5 0 10" fill="none" stroke="#14532D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="46" cy="84" rx="37" ry="29" fill="#14532D"/><ellipse cx="114" cy="84" rx="37" ry="29" fill="#14532D"/><ellipse cx="80" cy="58" rx="59" ry="41" fill="#14532D"/><ellipse cx="80" cy="26" rx="35" ry="25" fill="#14532D"/><ellipse cx="46" cy="84" rx="34" ry="26" fill="#15803D"/><ellipse cx="114" cy="84" rx="34" ry="26" fill="#15803D"/><ellipse cx="80" cy="58" rx="56" ry="38" fill="#15803D"/><ellipse cx="80" cy="26" rx="32" ry="22" fill="#15803D"/><ellipse cx="45" cy="79" rx="31" ry="22" fill="#22C55E"/><ellipse cx="113" cy="79" rx="31" ry="22" fill="#22C55E"/><ellipse cx="79" cy="53" rx="53" ry="34" fill="#22C55E"/><ellipse cx="79" cy="21" rx="29" ry="18" fill="#22C55E"/><ellipse cx="34.1" cy="72.3" rx="9.520000000000001" ry="5.2" fill="#86EFAC"/><ellipse cx="102.1" cy="72.3" rx="9.520000000000001" ry="5.2" fill="#86EFAC"/><ellipse cx="60.400000000000006" cy="40.9" rx="15.680000000000001" ry="7.6000000000000005" fill="#86EFAC"/><ellipse cx="68.8" cy="16.1" rx="8.96" ry="4.4" fill="#86EFAC"/><ellipse cx="56.2" cy="86.6" rx="3" ry="2" fill="#15803D"/><ellipse cx="42.6" cy="94.4" rx="3" ry="2" fill="#15803D"/><ellipse cx="63" cy="76.2" rx="3" ry="2" fill="#15803D"/><ellipse cx="124.2" cy="86.6" rx="3" ry="2" fill="#15803D"/><ellipse cx="110.6" cy="94.4" rx="3" ry="2" fill="#15803D"/><ellipse cx="131" cy="76.2" rx="3" ry="2" fill="#15803D"/><ellipse cx="96.8" cy="61.8" rx="3" ry="2" fill="#15803D"/><ellipse cx="74.4" cy="73.2" rx="3" ry="2" fill="#15803D"/><ellipse cx="108" cy="46.6" rx="3" ry="2" fill="#15803D"/><ellipse cx="89.6" cy="28.2" rx="3" ry="2" fill="#15803D"/><ellipse cx="76.8" cy="34.8" rx="3" ry="2" fill="#15803D"/><ellipse cx="96" cy="19.4" rx="3" ry="2" fill="#15803D"/><path d="M20 33 L21.96 38.04 L27 40 L21.96 41.96 L20 47 L18.04 41.96 L13 40 L18.04 38.04 Z" fill="#FCD34D" stroke-linejoin="round"/><path d="M142 24 L143.68 28.32 L148 30 L143.68 31.68 L142 36 L140.32 31.68 L136 30 L140.32 28.32 Z" fill="#FCD34D" stroke-linejoin="round"/><path d="M136 113 L137.4 116.6 L141 118 L137.4 119.4 L136 123 L134.6 119.4 L131 118 L134.6 116.6 Z" fill="#FCD34D" stroke-linejoin="round"/><ellipse cx="80" cy="142" rx="16" ry="18" fill="#14532D"/><ellipse cx="80" cy="142" rx="14" ry="16" fill="#C08A52"/><ellipse cx="77" cy="138" rx="10" ry="12" fill="#E2B47A"/><ellipse cx="80" cy="143" rx="11" ry="13" fill="#4A2C17"/><ellipse cx="80" cy="144" rx="9" ry="11" fill="#24150A"/><path d="M65 129 q8 -9 15 -6 q7 -4 15 4" fill="none" stroke="#15803D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arv-redonda-esperando" viewBox="0 0 160 230"><ellipse cx="80" cy="222" rx="64" ry="8" fill="#BBF7D0"/><ellipse cx="82" cy="220" rx="34" ry="4" fill="#86EFAC"/><path d="M26 222 l3 -7 l2 7 M36 223 l2 -5 l2 5 M124 222 l3 -7 l2 7 M134 223 l2 -5 l2 5" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 218 Q50 220 44 224 L66 224 Z" fill="#B8977A" stroke="#7C9A86" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 218 Q110 220 116 224 L94 224 Z" fill="#A08064" stroke="#7C9A86" stroke-width="2.5" stroke-linejoin="round"/><path d="M72 112 Q58 104 48 88 L54 85 Q63 98 74 104 Z" fill="#B8977A" stroke="#7C9A86" stroke-width="2.5" stroke-linejoin="round"/><path d="M88 106 Q102 98 110 82 L116 85 Q107 104 90 114 Z" fill="#A08064" stroke="#7C9A86" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 220 C66 212 68 190 69 150 L70 92 L90 92 L91 150 C92 190 94 212 102 220 Z" fill="#B8977A" stroke="#7C9A86" stroke-width="3" stroke-linejoin="round"/><path d="M84 92 L90 92 L91 150 C92 190 94 212 101 219 L88 219 C88 200 86 160 84 92 Z" fill="#A08064" stroke-linejoin="round"/><path d="M72 96 L75 96 C74 150 73 190 68 214 L65 214 C69 190 71 150 72 96 Z" fill="#C9AD94" stroke-linejoin="round"/><path d="M73 102 C72 150 71 190 67 208" fill="none" stroke="#E8D8C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 126 q3 7 0 14 M84 182 q-3 7 0 13 M74 196 q2 5 0 10" fill="none" stroke="#7C9A86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="44" cy="86" rx="33" ry="33" fill="#7C9A86"/><ellipse cx="116" cy="86" rx="33" ry="33" fill="#7C9A86"/><ellipse cx="80" cy="62" rx="51" ry="49" fill="#7C9A86"/><ellipse cx="80" cy="28" rx="31" ry="29" fill="#7C9A86"/><ellipse cx="44" cy="86" rx="30" ry="30" fill="#9DBDA7"/><ellipse cx="116" cy="86" rx="30" ry="30" fill="#9DBDA7"/><ellipse cx="80" cy="62" rx="48" ry="46" fill="#9DBDA7"/><ellipse cx="80" cy="28" rx="28" ry="26" fill="#9DBDA7"/><ellipse cx="43" cy="81" rx="27" ry="26" fill="#B7D3C0"/><ellipse cx="115" cy="81" rx="27" ry="26" fill="#B7D3C0"/><ellipse cx="79" cy="57" rx="45" ry="42" fill="#B7D3C0"/><ellipse cx="79" cy="23" rx="25" ry="22" fill="#B7D3C0"/><ellipse cx="33.5" cy="72.5" rx="8.4" ry="6" fill="#D9EADF"/><ellipse cx="105.5" cy="72.5" rx="8.4" ry="6" fill="#D9EADF"/><ellipse cx="63.2" cy="41.3" rx="13.440000000000001" ry="9.200000000000001" fill="#D9EADF"/><ellipse cx="70.2" cy="16.299999999999997" rx="7.840000000000001" ry="5.2" fill="#D9EADF"/><ellipse cx="53" cy="89" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="41" cy="98" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="59" cy="77" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="125" cy="89" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="113" cy="98" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="131" cy="77" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="94.4" cy="66.6" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="75.2" cy="80.4" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="104" cy="48.2" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="88.4" cy="30.6" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="77.2" cy="38.4" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="94" cy="20.2" rx="3" ry="2" fill="#9DBDA7"/><ellipse cx="80" cy="155" rx="16" ry="18" fill="#7C9A86"/><ellipse cx="80" cy="155" rx="14" ry="16" fill="#D3BBA4"/><ellipse cx="77" cy="151" rx="10" ry="12" fill="#E8D8C6"/><ellipse cx="80" cy="156" rx="11" ry="13" fill="#4A2C17"/><ellipse cx="80" cy="157" rx="9" ry="11" fill="#24150A"/><path d="M65 142 q8 -9 15 -6 q7 -4 15 4" fill="none" stroke="#9DBDA7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arv-pinheiro-esperando" viewBox="0 0 160 230"><ellipse cx="80" cy="222" rx="64" ry="8" fill="#BBF7D0"/><ellipse cx="82" cy="220" rx="34" ry="4" fill="#86EFAC"/><path d="M26 222 l3 -7 l2 7 M36 223 l2 -5 l2 5 M124 222 l3 -7 l2 7 M134 223 l2 -5 l2 5" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 218 Q50 220 44 224 L66 224 Z" fill="#B8977A" stroke="#7C9A86" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 218 Q110 220 116 224 L94 224 Z" fill="#A08064" stroke="#7C9A86" stroke-width="2.5" stroke-linejoin="round"/><path d="M72 112 Q58 104 48 88 L54 85 Q63 98 74 104 Z" fill="#B8977A" stroke="#7C9A86" stroke-width="2.5" stroke-linejoin="round"/><path d="M88 106 Q102 98 110 82 L116 85 Q107 104 90 114 Z" fill="#A08064" stroke="#7C9A86" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 220 C66 212 68 190 69 150 L70 92 L90 92 L91 150 C92 190 94 212 102 220 Z" fill="#B8977A" stroke="#7C9A86" stroke-width="3" stroke-linejoin="round"/><path d="M84 92 L90 92 L91 150 C92 190 94 212 101 219 L88 219 C88 200 86 160 84 92 Z" fill="#A08064" stroke-linejoin="round"/><path d="M72 96 L75 96 C74 150 73 190 68 214 L65 214 C69 190 71 150 72 96 Z" fill="#C9AD94" stroke-linejoin="round"/><path d="M73 102 C72 150 71 190 67 208" fill="none" stroke="#E8D8C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 126 q3 7 0 14 M84 182 q-3 7 0 13 M74 196 q2 5 0 10" fill="none" stroke="#7C9A86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 58 Q112 88 144 118 Q80 126 16 118 Q48 88 80 58 Z" fill="#B7D3C0" stroke="#7C9A86" stroke-width="3" stroke-linejoin="round"/><path d="M138 114 Q80 122 22 114 Q80 116 138 114 Z" fill="#9DBDA7" stroke-linejoin="round"/><path d="M78 68 Q64 80 51.2 92 Q67.2 84 78 68 Z" fill="#D9EADF" stroke-linejoin="round"/><path d="M80 30 Q107 61 134 92 Q80 100 26 92 Q53 61 80 30 Z" fill="#B7D3C0" stroke="#7C9A86" stroke-width="3" stroke-linejoin="round"/><path d="M128 88 Q80 96 32 88 Q80 90 128 88 Z" fill="#9DBDA7" stroke-linejoin="round"/><path d="M78 40 Q66.5 52 55.7 64 Q69.2 56 78 40 Z" fill="#D9EADF" stroke-linejoin="round"/><path d="M80 4 Q101 34 122 64 Q80 72 38 64 Q59 34 80 4 Z" fill="#B7D3C0" stroke="#7C9A86" stroke-width="3" stroke-linejoin="round"/><path d="M116 60 Q80 68 44 60 Q80 62 116 60 Z" fill="#9DBDA7" stroke-linejoin="round"/><path d="M78 14 Q69.5 26 61.099999999999994 38 Q71.6 30 78 14 Z" fill="#D9EADF" stroke-linejoin="round"/><ellipse cx="80" cy="149" rx="16" ry="18" fill="#7C9A86"/><ellipse cx="80" cy="149" rx="14" ry="16" fill="#D3BBA4"/><ellipse cx="77" cy="145" rx="10" ry="12" fill="#E8D8C6"/><ellipse cx="80" cy="150" rx="11" ry="13" fill="#4A2C17"/><ellipse cx="80" cy="151" rx="9" ry="11" fill="#24150A"/><path d="M65 136 q8 -9 15 -6 q7 -4 15 4" fill="none" stroke="#9DBDA7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+              </defs>
+              <rect width="240" height="470" fill="url(#ceu)"/>
+              <circle cx="200" cy="36" r="16" fill="#FDE68A"/><circle cx="200" cy="36" r="24" fill="#FDE68A" opacity=".35"/>
+              <g fill="#fff" opacity=".95"><ellipse cx="46" cy="40" rx="24" ry="8"/><ellipse cx="60" cy="34" rx="15" ry="9"/><ellipse cx="150" cy="96" rx="18" ry="6"/></g>
+              <path id="trilha" d="M62 451 C62 390 174 390 174 329 C174 264 68 264 68 199" fill="none" stroke="#E9D5B5" stroke-width="16" stroke-linecap="round"/>
+              <path d="M62 451 C62 390 174 390 174 329 C174 264 68 264 68 199" fill="none" stroke="#FFF7E8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+              <use href="#arv-pinheiro-esperando" x="20" y="66" width="96" height="138"/>
+              <use href="#arv-nuvem-atual" x="126" y="196" width="96" height="138"/>
+              <use href="#arv-redonda-feita" x="14" y="318" width="96" height="138"/>
+              <image id="sagui" href="assets/sagui-acena.png" x="-20" y="-40" width="40" height="40"/>
+            </svg>
+            <div class="floresta__topo"><b>Floresta do dia</b><span id="arvoreDaVez">Árvore 1 de 3</span></div>
+            <div class="floresta__card" id="missao"><span>Verdadeiro ou falso</span><b>Matemática · 60% para passar</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feats">
+    <div class="feat rv"><span>01</span><p>2.565 questões reais do ENEM no quiz, corrigidas no servidor</p></div>
+    <div class="feat rv"><span>02</span><p>Mentor de IA no servidor, com limite de tempo, moderação e correção de redação por foto</p></div>
+    <div class="feat rv"><span>03</span><p>Revisão espaçada, flashcards, caderno de erros e relatório semanal</p></div>
+    <div class="feat rv"><span>04</span><p>Painéis para família, professor e psicólogo, cada um só com o que pode ver</p></div>
+    <div class="feat rv"><span>05</span><p>Consentimento pela LGPD: menor de 16 anos depende do responsável</p></div>
+    <div class="feat rv"><span>06</span><p>Web em React e app mobile em Expo, com o mesmo núcleo testado</p></div>
+  </div>
+  <div class="prod__cta"><a class="btn" href="https://mentor-app-kappa.vercel.app" target="_blank" rel="noopener">Abrir o Mentor Noturno <span aria-hidden="true">↗</span></a><a class="btn btn--ghost" href="https://github.com/amaral-code/mentor-app" target="_blank" rel="noopener">Ver o código <span aria-hidden="true">↗</span></a></div>
+</section>
+
+<!-- ============ 05 PROJETOS ============ -->
+<section class="sec" id="projetos">
+  <div class="sec__bar mono"><span><span class="sl">—</span> 05 <span class="sl">/</span> <b>Projetos</b></span><span id="projCount">Projetos</span></div>
+  <div class="sec__head">
+    <h2 class="title rv">Trabalho<br>publicado<span class="r">.</span></h2>
+    <p class="rv">Mais de 50 projetos com código aberto, a maioria com testes automatizados e CI no GitHub. Dado público de verdade ou dado sintético da NovaTech, uma SaaS fictícia, sempre dito qual é qual. Filtre por área.</p>
+  </div>
+  <div class="filters" id="filtros" role="tablist" aria-label="Filtrar projetos por área"></div>
+  <div class="table" id="tabela">
+    <div class="row row--head mono"><span>#</span><span>Projeto</span><span>Área</span><span>Entrega</span><span></span></div>
+  </div>
+  <div class="next">
+    <h3>Tudo aberto no <span class="red">GitHub.</span></h3>
+    <a class="btn btn--ghost" href="https://github.com/amaral-code?tab=repositories" target="_blank" rel="noopener">Ver todos os repositórios <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<!-- ============ 06 OPORTUNIDADES ============ -->
+<section class="sec" id="oportunidades">
+  <div class="sec__bar mono"><span><span class="sl">—</span> 06 <span class="sl">/</span> <b>Oportunidades</b></span><span><span class="pulse"></span>Disponível</span></div>
+  <div class="sec__head">
+    <h2 class="title rv">O que eu<br><span class="r">procuro.</span></h2>
+    <p class="rv">Estágio ou primeira vaga onde dado vira decisão. Topo também projeto pontual de análise, painel ou organização de dados no CRM.</p>
+  </div>
+  <div class="opps">
+    <article class="opp rv"><span class="mono red">(01)</span><h3>Análise de dados</h3><p>SQL e Python para responder pergunta de negócio, com qualidade de dado e número que fecha.</p></article>
+    <article class="opp rv"><span class="mono red">(02)</span><h3>Ciência de dados</h3><p>Modelos de previsão, churn, scoring e testes A/B, com validação honesta e explicação para quem decide.</p></article>
+    <article class="opp rv"><span class="mono red">(03)</span><h3>BI e analytics</h3><p>Painéis em Power BI e Tableau, métricas de SaaS e RevOps, modelagem dimensional.</p></article>
+    <article class="opp rv"><span class="mono red">(04)</span><h3>CRM e Salesforce</h3><p>Sales e Service Cloud, Flows, migração e qualidade de dados no CRM, RevOps.</p></article>
+    <article class="opp rv"><span class="mono red">(05)</span><h3>IA aplicada</h3><p>NLP, busca semântica e modelos de ML com avaliação medida, ligados ao CRM e aos dados que a empresa já tem.</p></article>
+    <article class="opp rv"><span class="mono red">(06)</span><h3>Engenharia de dados</h3><p>Pipelines com dbt, Airflow e Spark, data lake e cargas incrementais na AWS.</p></article>
+  </div>
+  <div class="facts">
+    <div><span class="mono">Formato</span><b>Estágio · Júnior · Freela</b></div>
+    <div><span class="mono">Modelo</span><b>Presencial · Híbrido · Remoto</b></div>
+    <div><span class="mono">Base</span><b>São Paulo, Brasil</b></div>
+    <div><span class="mono">Idiomas</span><b>Português · Inglês B2 · Espanhol B1</b></div>
+  </div>
+</section>
+
+<!-- ============ 07 TRAJETÓRIA ============ -->
+<section class="sec" id="trajetoria">
+  <div class="sec__bar mono"><span><span class="sl">—</span> 07 <span class="sl">/</span> <b>Trajetória</b></span><span>2024 · 2030</span></div>
+  <div class="sec__head">
+    <h2 class="title rv">Experiência<br>&amp; formação<span class="r">.</span></h2>
+    <p class="rv">Técnico em Ciência de Dados no Senac São Paulo e, agora, Ciência da Computação na FIAP. No caminho: campeão do Hackathon Gemini for Education, 2º lugar no Inteli Camp e campeão local da NASA Space Apps.</p>
+  </div>
+
+  <div class="tl">
+    <div class="tl__item rv">
+      <div class="tl__year">2026 — 2030</div>
+      <div class="tl__kind mono"><span class="k">Formação</span><span class="now">Em andamento</span></div>
+      <div class="tl__body">
+        <h3>FIAP</h3>
+        <span class="mono">Bacharelado em Ciência da Computação · São Paulo</span>
+        <p>Mais base de computação para o que já faço com dados: algoritmos, engenharia de software, nuvem e IA. Pela FIAP também concluí o curso de DevOps, administração, operação e monitoramento de sistemas.</p>
+      </div>
+    </div>
+
+    <div class="tl__item rv">
+      <div class="tl__year">2024 — 2026</div>
+      <div class="tl__kind mono"><span class="k">Formação</span><span class="now">Concluído</span></div>
+      <div class="tl__body">
+        <h3>Senac São Paulo</h3>
+        <span class="mono">Ensino Médio Técnico em Ciência de Dados · Unidade Nações Unidas</span>
+        <p>Estrutura de dados, lógica de programação, banco de dados em SQL, análise estatística e modelagem preditiva aplicadas a desafios reais de mercado.</p>
+        <div class="chips"><span>Python</span><span>SQL</span><span>Estatística</span><span>Modelagem preditiva</span></div>
+      </div>
+    </div>
+
+    <div class="tl__item rv">
+      <div class="tl__year">2026</div>
+      <div class="tl__kind mono"><span class="k">Experiência</span><span class="now">Atual</span></div>
+      <div class="tl__body">
+        <h3>Projetos de dados de ponta a ponta</h3>
+        <span class="mono">Portfólio independente · NovaTech, SaaS B2B fictícia · dados públicos</span>
+        <p>Uma empresa fictícia inteira para treinar o que o mercado pede, do gerador de dados ao CRM, ao warehouse, aos modelos em produção e aos painéis. Depois, projetos de SQL sênior com dados públicos reais do governo e do agro.</p>
+        <ul>
+          <li>Salesforce em código: Sales Cloud, Service Cloud, Flows, segurança por papel e migração de 14.320 registros</li>
+          <li>Engenharia: dbt, Airflow, PySpark, data lake na AWS e infraestrutura em Terraform</li>
+          <li>Modelos: lead scoring, churn, forecast, uplift, A/B e RAG, com protocolo escrito antes do teste</li>
+          <li>Painéis em Power BI e Tableau Public, com cada número conferido contra o pandas</li>
+        </ul>
+        <div class="chips"><span>SQL</span><span>Python</span><span>Salesforce</span><span>AWS</span><span>dbt</span><span>Power BI</span><span>Tableau</span></div>
+      </div>
+    </div>
+
+    <div class="tl__item rv">
+      <div class="tl__year">2025 — 2026</div>
+      <div class="tl__kind mono"><span class="k">Experiência</span><span class="now">Atual</span></div>
+      <div class="tl__body">
+        <h3>Mentor Noturno</h3>
+        <span class="mono">Produto próprio · IA e dados na educação</span>
+        <p>Do protótipo campeão do hackathon a um produto com web e app mobile: assistente de IA pelo back-end com as chaves protegidas, banco de 2.565 questões do ENEM, painéis por perfil e consentimento pela LGPD.</p>
+        <a class="tl__link" href="https://mentor-app-kappa.vercel.app" target="_blank" rel="noopener">Abrir o app ↗</a>
+      </div>
+    </div>
+
+    <div class="tl__item rv">
+      <div class="tl__year">Nov 2026</div>
+      <div class="tl__kind mono"><span class="k">Prêmio</span></div>
+      <div class="tl__body">
+        <h3>NASA Space Apps Challenge: campeão local e Global Nominee</h3>
+        <span class="mono">NASA Space Apps Challenge 2026 · Armstrong Maps</span>
+        <p>Um app que transforma uma rota desenhada em Marte num veredito de seguir, cautela ou não ir. Minha parte: relógio de Marte (Mars24), posição do Sol pela API JPL Horizons e inclinação do terreno a partir de modelos de elevação da NASA.</p>
+        <a class="tl__link" href="https://www.armstrongmaps.us" target="_blank" rel="noopener">armstrongmaps.us ↗</a>
+      </div>
+    </div>
+
+    <div class="tl__item rv">
+      <div class="tl__year">Nov 2026</div>
+      <div class="tl__kind mono"><span class="k">Prêmio</span></div>
+      <div class="tl__body">
+        <h3>2º lugar: Campeonato de Robótica, cabo de guerra</h3>
+        <span class="mono">Senac São Paulo · Evento Conexões</span>
+        <p>Estratégia em equipe e princípios de mecânica: força de tração, torque, atrito e estabilidade.</p>
+      </div>
+    </div>
+
+    <div class="tl__item rv">
+      <div class="tl__year">Jul 2026</div>
+      <div class="tl__kind mono"><span class="k">Prêmio</span></div>
+      <div class="tl__body">
+        <h3>Inteli Camp: 2º lugar geral e prêmio Visão de Negócios</h3>
+        <span class="mono">Inteli, em parceria com a Azul Linhas Aéreas</span>
+        <p>A 1 ponto do primeiro, entre mais de 100 participantes. O OmniBridge une as áreas da empresa com agentes de IA: um orienta as ideias e o Guardião da Marca dá nota de 0 a 100 a cada projeto pelos princípios da Azul.</p>
+        <a class="tl__link" href="https://github.com/amaral-code/Intelicamp" target="_blank" rel="noopener">Código ↗</a>
+      </div>
+    </div>
+
+    <div class="tl__item rv">
+      <div class="tl__year">Dez 2025</div>
+      <div class="tl__kind mono"><span class="k">Prêmio</span></div>
+      <div class="tl__body">
+        <h3>1º lugar: Hackathon Gemini for Education</h3>
+        <span class="mono">Inteli e Medicina USP, em parceria com o Google</span>
+        <p>Campeão em dupla com o Mentor Noturno. A banca validou a estratégia de venda para o governo e o plano de expansão em cinco pilares.</p>
+      </div>
+    </div>
+
+    <div class="tl__item rv">
+      <div class="tl__year">Hoje</div>
+      <div class="tl__kind mono"><span class="k">Comunidade</span></div>
+      <div class="tl__body">
+        <h3>Google Student Ambassador · Salesforce Ranger</h3>
+        <span class="mono">Google · Salesforce Trailhead</span>
+        <p>Embaixador estudantil do Google e nível Ranger no Trailhead da Salesforce.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 CERTIFICAÇÕES ============ -->
+<section class="sec" id="certificacoes">
+  <div class="sec__bar mono"><span><span class="sl">—</span> 08 <span class="sl">/</span> <b>Certificações</b></span><span id="certTotal">Certificados</span></div>
+  <div class="sec__head">
+    <h2 class="title rv">Certifi&shy;cações<span class="r">.</span></h2>
+    <p class="rv">Cada item abre o certificado verificável no emissor ou no meu LinkedIn. Programas de universidades e empresas de um lado, cursos do outro.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Tipo de certificação">
+    <button class="tab on" role="tab" aria-selected="true" data-tab="esp">Especializações <span id="nEsp"></span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="cur">Cursos <span id="nCur"></span></button>
+  </div>
+  <div class="certs" id="certs"></div>
+  <div class="certs__foot"><a class="btn btn--ghost" href="https://www.linkedin.com/in/miguel-amaral-41a51b284/details/certifications/" target="_blank" rel="noopener">Ver no LinkedIn <span aria-hidden="true">↗</span></a></div>
+</section>
+
+<!-- ============ 09 FAQ ============ -->
+<section class="sec" id="faq">
+  <div class="sec__bar mono"><span><span class="sl">—</span> 09 <span class="sl">/</span> <b>FAQ</b></span><span>(06)</span></div>
+  <div class="faq">
+    <div class="faq__side">
+      <h2 class="title rv">Perguntas<br>frequentes<span class="r">.</span></h2>
+      <div class="faq__help">
+        <h4>Ainda tem dúvidas?</h4>
+        <p>Me manda um e-mail que eu respondo pessoalmente.</p>
+        <a class="btn" href="mailto:miguel.amaral072@gmail.com">Mandar e-mail <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div>
+      <details><summary><span class="mono">01</span>Que tipo de oportunidade você procura?<span class="pm"></span></summary>
+        <div>Estágio ou primeira vaga em dados: análise, ciência de dados, BI, CRM ou IA aplicada. Também topo projetos pontuais de análise, painel ou organização de dados no Salesforce.</div></details>
+      <details><summary><span class="mono">02</span>Quais ferramentas você usa?<span class="pm"></span></summary>
+        <div>SQL (PostgreSQL, BigQuery, DuckDB) e Python (pandas, scikit-learn) no dia a dia. Power BI e Tableau para painel, dbt e Airflow para pipeline, Salesforce para CRM, n8n para automação e AWS para colocar em produção. A lista completa está na seção Stack.</div></details>
+      <details><summary><span class="mono">03</span>Como você garante que os números estão certos?<span class="pm"></span></summary>
+        <div>Todo resultado é recalculado por outro caminho (por exemplo, o DAX do painel conferido contra o pandas) e vira teste automatizado. O CI refaz tudo do zero a cada mudança e falha se um número mudar sem motivo.</div></details>
+      <details><summary><span class="mono">04</span>Os dados dos projetos são reais?<span class="pm"></span></summary>
+        <div>Os projetos de SQL usam dados públicos reais: IBGE, INMET, MDIC, Portal da Transparência e o GA4 público do Google. A série NovaTech usa dados sintéticos, gerados por mim, de uma empresa fictícia. Cada README diz qual é qual.</div></details>
+      <details><summary><span class="mono">05</span>Como você usa IA no trabalho?<span class="pm"></span></summary>
+        <div>Como ferramenta, sob a minha direção: para acelerar código e revisão. As decisões de análise, a escolha do modelo e a conferência dos números são minhas, e os testes estão no repositório para quem quiser checar.</div></details>
+      <details><summary><span class="mono">06</span>Você consegue conciliar com a faculdade?<span class="pm"></span></summary>
+        <div>Sim. Moro em São Paulo e estou aberto a presencial, híbrido ou remoto, num horário combinado com a FIAP.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 CONTATO ============ -->
+<section class="sec" id="contato">
+  <div class="sec__bar mono"><span><span class="sl">—</span> 10 <span class="sl">/</span> <b>Contato</b></span><span>miguel.amaral072@gmail.com</span></div>
+  <div class="contact">
+    <div>
+      <h2 class="title rv">Fale<br><span class="r">comigo.</span></h2>
+      <p>Tem uma vaga, um projeto ou uma base de dados bagunçada? Me conta o contexto e o que você precisa. Eu respondo pessoalmente.</p>
+      <div class="clist">
+        <a href="mailto:miguel.amaral072@gmail.com"><span class="mono">E-mail</span><span>miguel.amaral072@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/miguel-amaral-41a51b284/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><span>in/miguel-amaral ↗</span></a>
+        <a href="https://github.com/amaral-code" target="_blank" rel="noopener"><span class="mono">GitHub</span><span>amaral-code ↗</span></a>
+        <a href="https://public.tableau.com/app/profile/miguel.amaral4501" target="_blank" rel="noopener"><span class="mono">Tableau Public</span><span>miguel.amaral4501 ↗</span></a>
+        <div><span class="mono">Base</span><span>São Paulo, Brasil</span></div>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="field"><label class="mono" for="f-nome">Nome<span class="red">*</span></label><input id="f-nome" name="nome" required autocomplete="given-name"></div>
+      <div class="field"><label class="mono" for="f-sobrenome">Sobrenome<span class="red">*</span></label><input id="f-sobrenome" name="sobrenome" required autocomplete="family-name"></div>
+      <div class="field"><label class="mono" for="f-email">Seu e-mail<span class="red">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label class="mono" for="f-empresa">Empresa (opcional)</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+      <div class="field field--full"><label class="mono" for="f-assunto">Assunto</label>
+        <div class="seg" id="assunto">
+          <label><input type="radio" name="assunto" value="Vaga" checked><span>Vaga</span></label>
+          <label><input type="radio" name="assunto" value="Projeto"><span>Projeto</span></label>
+          <label><input type="radio" name="assunto" value="Evento"><span>Evento</span></label>
+          <label><input type="radio" name="assunto" value="Outro"><span>Outro</span></label>
+        </div>
+      </div>
+      <div class="field field--full"><label class="mono" for="f-msg">Mensagem<span class="red">*</span></label><textarea id="f-msg" name="mensagem" rows="5" required></textarea></div>
+      <button class="btn" type="submit">Enviar mensagem <span aria-hidden="true">→</span></button>
+      <p class="form__note" id="formNote" aria-live="polite">Abre o seu programa de e-mail com a mensagem pronta para mim.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CHAMADA FINAL ============ -->
+<section class="cta">
+  <span class="mono">(11) · Miguel Amaral</span>
+  <h2>Bora<br><span class="dk">analisar?</span></h2>
+  <p>Vaga, projeto de dados, painel ou aquela planilha que ninguém entende mais. Me conta.</p>
+  <div class="cta__btns">
+    <a class="btn btn--dark" href="mailto:miguel.amaral072@gmail.com">Mandar e-mail <span aria-hidden="true">→</span></a><a class="btn btn--outline-light" href="https://www.linkedin.com/in/miguel-amaral-41a51b284/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--outline-light" href="https://github.com/amaral-code" target="_blank" rel="noopener">Ver o GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="cta__ghost" aria-hidden="true">Miguel Amaral</div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div>
+    <div class="foot__logo">MIGUEL<span class="dot">.</span></div>
+    <p>Dados, análise e decisão. Feito no Brasil, aberto a vagas e projetos.</p>
+    <p class="mono" style="margin-top:20px;color:var(--fg)"><span class="pulse"></span>Disponível para estágio</p>
+    <p class="mono" style="margin-top:8px">FIAP · Ciência da Computação</p>
+  </div>
+  <div>
+    <h5>Contato</h5>
+    <ul><li><a href="mailto:miguel.amaral072@gmail.com">miguel.amaral072@gmail.com</a></li><li><a href="https://www.linkedin.com/in/miguel-amaral-41a51b284/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/amaral-code" target="_blank" rel="noopener">GitHub</a></li><li>São Paulo, Brasil</li></ul>
+  </div>
+  <div>
+    <h5>Navegação</h5>
+    <ul><li><a href="#sobre">Sobre</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#produto">Mentor Noturno</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#oportunidades">Oportunidades</a></li><li><a href="#trajetoria">Trajetória</a></li><li><a href="#certificacoes">Certificações</a></li><li><a href="#contato">Contato</a></li></ul>
+  </div>
+  <div>
+    <h5>Redes</h5>
+    <ul><li><a href="https://github.com/amaral-code" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://www.linkedin.com/in/miguel-amaral-41a51b284/" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://public.tableau.com/app/profile/miguel.amaral4501" target="_blank" rel="noopener">Tableau Public ↗</a></li><li><a href="https://mentor-app-kappa.vercel.app" target="_blank" rel="noopener">Mentor Noturno ↗</a></li><li><a href="https://www.armstrongmaps.us" target="_blank" rel="noopener">Armstrong Maps ↗</a></li></ul>
+  </div>
+  <div class="foot__base mono"><span>© <span id="ano">2026</span> Miguel Amaral. Todos os direitos reservados.</span><a href="#home">Voltar ao topo ↑</a></div>
+</footer>
+
+<script src="dados.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
