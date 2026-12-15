@@ -88,7 +88,7 @@ const PROJETOS = [
   ['Migração para o Salesforce', 'crm', 'CRM · Python', '14.320 registros carregados e 639 duplicatas achadas com precisão e recall de 100%', R('crm-data-migration'), 1, 'Bulk API 2.0 · pandas · deduplicação'],
   ['Lead scoring em produção', 'ml', 'ML · AWS', 'AUC de 0,716; ligar para os 20% de maior score alcança 41,5% das conversões. API na Lambda', R('mlops-lead-scoring-aws'), 1, 'FastAPI · Docker · MLflow · drift'],
   ['Painel de RevOps', 'bi', 'SaaS · Power BI', 'MRR, churn, LTV, CAC e acurácia do forecast: 458 de 458 números iguais ao recálculo em pandas', R('powerbi-revops-kpis'), 1, 'DAX · Power Query · TMDL'],
-  ['Data warehouse com dbt', 'eng', 'Engenharia · dbt', '16 modelos, 93 testes de dados e 12 de 12 defeitos plantados barrados', R('dbt-novatech-warehouse'), 1, 'dbt · esquema estrela · contratos'],
+  ['Data warehouse com dbt', 'eng', 'Engenharia · dbt', '16 modelos, 93 testes de dados e 15 de 15 defeitos plantados barrados', R('dbt-novatech-warehouse'), 1, 'dbt · esquema estrela · contratos'],
   ['Mentor Noturno', 'prod', 'Produto · IA na educação', 'Campeão do Hackathon Gemini: plataforma de estudos que mede a sobrecarga e adapta o plano. Web e app mobile', 'https://mentor-app-kappa.vercel.app', 1, 'TypeScript · PostgreSQL · RLS · 1.022 testes'],
   ['Armstrong Maps', 'prod', 'NASA Space Apps', 'Rota desenhada em Marte vira veredito: seguir, cautela ou não ir. Campeão local e Global Nominee', 'https://www.armstrongmaps.us', 1, 'React Native · three.js · APIs da NASA'],
 
