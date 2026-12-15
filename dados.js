@@ -8,12 +8,12 @@ const EMAIL = 'miguel.amaral072@gmail.com';
 // Ferramentas: [glifo, nome, estilo do glifo]. A categoria aparece como
 // rótulo vermelho no primeiro item de cada grupo.
 const FERRAMENTAS = [
-  ['Análise de dados', [['SQL', 'SQL'], ['Py', 'Python', 'fill'], ['pd', 'pandas'], ['np', 'NumPy'], ['Jp', 'Jupyter', 'round'], ['Xl', 'Excel'], ['σ', 'SciPy', 'round'], ['sm', 'statsmodels']]],
-  ['BI e visualização', [['BI', 'Power BI', 'fill'], ['DAX', 'DAX'], ['PQ', 'Power Query'], ['Tb', 'Tableau', 'round'], ['mpl', 'Matplotlib'], ['sns', 'Seaborn']]],
-  ['Ciência de dados e ML', [['sk', 'scikit-learn', 'round'], ['XG', 'XGBoost'], ['LGB', 'LightGBM'], ['SHAP', 'SHAP'], ['ts', 'SARIMA'], ['MLf', 'MLflow', 'fill'], ['HF', 'Hugging Face', 'round'], ['BM25', 'BM25 e embeddings'], ['ca', 'causalml']]],
-  ['CRM e Salesforce', [['SF', 'Salesforce', 'fill'], ['SC', 'Sales Cloud'], ['SvC', 'Service Cloud'], ['Fl', 'Flow'], ['Apx', 'Apex'], ['LWC', 'LWC'], ['SOQL', 'SOQL'], ['API', 'Bulk API 2.0'], ['CPQ', 'CPQ'], ['n8n', 'n8n', 'round']]],
-  ['Engenharia de dados', [['PG', 'PostgreSQL', 'fill'], ['BQ', 'BigQuery'], ['Dk', 'DuckDB', 'round'], ['dbt', 'dbt'], ['Af', 'Airflow', 'round'], ['Sp', 'PySpark'], ['Pq', 'Parquet'], ['Sd', 'Soda']]],
-  ['Cloud e qualidade', [['AWS', 'AWS', 'fill'], ['λ', 'Lambda', 'round'], ['S3', 'S3'], ['Gl', 'Glue e Athena'], ['TF', 'Terraform'], ['Dkr', 'Docker'], ['CI', 'GitHub Actions'], ['Git', 'Git', 'round'], ['Pt', 'pytest'], ['FA', 'FastAPI']]],
+  ['Análise de dados', [['SQL', 'SQL'], ['Py', 'Python', 'fill'], ['pd', 'pandas'], ['np', 'NumPy'], ['Jp', 'Jupyter', 'round'], ['Xl', 'Excel']]],
+  ['BI e visualização', [['BI', 'Power BI', 'fill'], ['DAX', 'DAX'], ['Tb', 'Tableau', 'round'], ['mpl', 'Matplotlib']]],
+  ['Ciência de dados e ML', [['sk', 'scikit-learn', 'round'], ['XG', 'XGBoost'], ['MLf', 'MLflow', 'fill']]],
+  ['CRM e Salesforce', [['SF', 'Salesforce', 'fill'], ['Apx', 'Apex'], ['SOQL', 'SOQL']]],
+  ['Engenharia de dados', [['PG', 'PostgreSQL', 'fill'], ['BQ', 'BigQuery'], ['dbt', 'dbt'], ['Af', 'Airflow', 'round'], ['Sp', 'PySpark']]],
+  ['Nuvem e entrega', [['AWS', 'AWS', 'fill'], ['Dkr', 'Docker'], ['Git', 'Git', 'round']]],
 ];
 
 const MARQUEE = ['Análise de dados', 'SQL', 'Python', 'Estatística', 'Machine learning', 'Power BI', 'Tableau', 'Salesforce', 'CRM', 'NLP', 'Engenharia de dados'];
