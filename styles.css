@@ -269,7 +269,7 @@ section { position: relative; }
 .badges__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin-top: 22px; }
 .bdg { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 22px 14px 18px; border: 1px solid var(--line); border-radius: 6px; transition: border-color .2s, transform .2s; }
 .bdg:hover { border-color: var(--red); transform: translateY(-3px); }
-.bdg img { width: 120px; height: 120px; object-fit: contain; margin-bottom: 8px; }
+.bdg img { width: 100%; max-width: 210px; height: 120px; object-fit: contain; margin-bottom: 8px; }
 .bdg__name { font-weight: 500; font-size: 14.5px; line-height: 1.3; }
 .bdg__meta { color: var(--muted); font-size: 10px; }
 .bdg__go { color: var(--red); font-size: 10px; margin-top: 4px; }
