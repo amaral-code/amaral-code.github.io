@@ -60,6 +60,14 @@ const dois = (n) => String(n).padStart(2, '0');
   aplicar('dest');
 })();
 
+// ---------- Insígnias ----------
+(function montarBadges() {
+  $('#nBadges').textContent = `${BADGES.length} ${BADGES.length === 1 ? 'insígnia' : 'insígnias'}`;
+  $('#badges').innerHTML = BADGES.map(([nome, quem, data, img, link]) =>
+    `<a class="bdg" href="${link}" target="_blank" rel="noopener" title="Verificar ${esc(nome)}"><img src="${img}" alt="Insígnia ${esc(nome)}, ${esc(quem)}" loading="lazy" width="120" height="120"><span class="bdg__name">${esc(nome)}</span><span class="mono bdg__meta">${esc(quem)} · ${esc(data)}</span><span class="mono bdg__go">Verificar ↗</span></a>`
+  ).join('');
+})();
+
 // ---------- Certificados em duas abas ----------
 (function montarCerts() {
   const total = (k) => CERTS[k].reduce((s, [, itens]) => s + itens.length, 0);
@@ -74,7 +82,7 @@ const dois = (n) => String(n).padStart(2, '0');
   };
   const mostrar = (k) => {
     $('#certs').innerHTML = CERTS[k].map(([grupo, itens], gi) =>
-      `<div class="certs__group">${esc(grupo)} (${itens.length})</div>` + itens.map((c) => linha(c, k === 'esp' && gi === 0)).join('')).join('');
+      `<div class="certs__group">${esc(grupo)} (${itens.length})</div>` + itens.map((c) => linha(c, k === 'esp' && gi < 2)).join('')).join('');
     $$('.tab').forEach((t) => { const on = t.dataset.tab === k; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); });
   };
   $$('.tab').forEach((t) => t.addEventListener('click', () => mostrar(t.dataset.tab)));

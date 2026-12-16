@@ -142,8 +142,18 @@ const PROJETOS = [
 // "esp" são programas e cursos de universidades e empresas (Coursera);
 // "cur" são os cursos livres.
 const V = (c) => 'https://coursera.org/verify/' + c;
+
+// Insígnias verificáveis: [nome, emissor, data, imagem, link].
+// Para cada nova prova aprovada, acrescente uma linha aqui.
+const BADGES = [
+  ['Databricks Fundamentals', 'Databricks', 'Dez 2026', 'https://artifacts.credential.net/r1c6h8ll/badge/daf10c9807cfc7bb6c5ca0a0b35e0d2f/master.png', 'https://credentials.databricks.com/50cb1ccf-a85f-4a28-ae81-757d5a3b249b'],
+];
+
 const CERTS = {
   esp: [
+    ['Credenciais oficiais', [
+      ['Dez 2026', 'Databricks Fundamentals Accreditation', 'Databricks', 'Lakehouse · Delta Lake · Databricks SQL', 'https://credentials.databricks.com/50cb1ccf-a85f-4a28-ae81-757d5a3b249b', 'Acreditação · nota 100'],
+    ]],
     ['Programas', [
       ['Nov 2026', 'MLOps | Machine Learning Operations', 'Duke University', 'MLOps · MLflow · Python', V('specialization/7IU7FDTQ1TBW'), 'Especialização · 4 cursos'],
       ['Ago 2026', 'Learn SQL Basics for Data Science', 'UC Davis', 'SQL · Ciência de dados', 'https://www.coursera.org/account/accomplishments/specialization/NBQ5S0AD046S', 'Especialização'],
