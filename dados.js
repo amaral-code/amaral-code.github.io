@@ -149,7 +149,7 @@ const BADGES = [
   ['OCI Foundations Associate', 'Oracle', 'Dez 2026', 'assets/badges/oracle-oci-foundations-2026.png', 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=16351896979236DCFA090924DA3A428DBA840E64D809289C8A458C5366E5AED6'],
   ['AI Database Foundations Associate', 'Oracle', 'Dez 2026', 'assets/badges/oracle-ai-database-foundations-2026.png', 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=5DF4424AE86D266948AB826FBDF29A29C16E878A6D0273D0882E07B903E0008F'],
   ['OCI AI Foundations Associate', 'Oracle', 'Dez 2026', 'assets/badges/oracle-oci-ai-foundations-2026.png', 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=A3751AD0976F0B76AB9601037B3FAF1E21EF41A08814AF550279BEA9AB3365AF'],
-  ['Databricks Fundamentals', 'Databricks', 'Dez 2026', 'https://artifacts.credential.net/r1c6h8ll/badge/daf10c9807cfc7bb6c5ca0a0b35e0d2f/master.png', 'https://credentials.databricks.com/50cb1ccf-a85f-4a28-ae81-757d5a3b249b'],
+  ['Databricks Fundamentals', 'Databricks', 'Dez 2026', 'assets/badges/databricks-fundamentals-2026.png', 'https://credentials.databricks.com/50cb1ccf-a85f-4a28-ae81-757d5a3b249b'],
 ];
 
 const CERTS = {
