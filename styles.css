@@ -806,3 +806,15 @@ a.cert:hover .cert__go { color: var(--red); }
 .fl__mundo { background: linear-gradient(#BAE6FD, #E0F2FE 34%, #D9F99D 38%, #86EFAC); }
 .tc__janela, .tc__rot, .tc__q { transition: opacity .25s; }
 .tela--toca:not(.dentro) :is(.tc__janela, .tc__rot, .tc__q) { opacity: 0; }
+
+/* ---------- Projetos campeões ---------- */
+.camps { display: grid; grid-template-columns: 1fr 1fr; margin: 0 var(--pad); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.camp { display: flex; flex-direction: column; padding: 30px 28px 34px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.camp__topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.camp__lugar { font-family: var(--display); font-size: clamp(64px, 7vw, 110px); line-height: .9; color: var(--red); }
+.camp__selo { text-align: right; line-height: 1.7; }
+.camp h3 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3vw, 46px); line-height: 1; text-transform: uppercase; margin: 26px 0 12px; }
+.camp > .mono { color: var(--muted); line-height: 1.6; }
+.camp p { color: #b9b9b5; font-size: 15px; margin-top: 14px; max-width: 560px; }
+.camp__links { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: auto; padding-top: 6px; }
+@media (max-width: 760px) { .camps { grid-template-columns: 1fr; } .camp { padding: 24px 20px 28px; } }
