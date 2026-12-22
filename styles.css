@@ -244,6 +244,11 @@ section { position: relative; }
 .row__what { font-size: 14px; color: #c9c9c5; }
 .row__go { justify-self: end; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
 .row:hover .row__go { color: var(--red); }
+div.row:not(.row--head) { position: relative; }
+.row__go a { display: block; padding: 5px 0; text-align: right; }
+.row__code::after { content: ""; position: absolute; inset: 0; }
+.row__panel { position: relative; z-index: 1; }
+.row__go a:hover { text-decoration: underline; }
 .next { display: flex; justify-content: space-between; align-items: center; margin: 40px var(--pad) 0; gap: 20px; }
 .next h3 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.4vw, 52px); text-transform: uppercase; line-height: 1; }
 

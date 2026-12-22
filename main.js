@@ -36,9 +36,14 @@ const dois = (n) => String(n).padStart(2, '0');
 (function montarProjetos() {
   // Destaques primeiro; dentro de cada grupo, a ordem de dados.js.
   const lista = [...PROJETOS].sort((a, b) => b[5] - a[5]);
-  $('#tabela').insertAdjacentHTML('beforeend', lista.map(([nome, area, rotulo, oque, url, destaque, tags], i) => {
+  $('#tabela').insertAdjacentHTML('beforeend', lista.map(([nome, area, rotulo, oque, url, destaque, tags, painel], i) => {
     const site = !url.includes('github.com');
-    return `<a class="row" data-area="${area}" data-dest="${destaque}" href="${url}" target="_blank" rel="noopener"><span class="row__i mono">(${dois(i + 1)})</span><span class="row__name">${esc(nome)}${destaque ? '<span class="row__star" aria-label="destaque">★</span>' : ''}</span><span class="row__area mono">${esc(rotulo)}</span><span class="row__what">${esc(oque)}<span class="row__tags">${esc(tags)}</span></span><span class="row__go">${site ? 'Ver ao vivo' : 'Ver código'} ↗</span></a>`;
+    // Com painel são dois links: o do código cobre a linha e o do painel fica por cima.
+    const abre = painel ? '<div class="row"' : `<a class="row" href="${url}" target="_blank" rel="noopener"`;
+    const vai = painel
+      ? `<span class="row__go"><a class="row__code" href="${url}" target="_blank" rel="noopener" aria-label="Ver código: ${esc(nome)}">Ver código ↗</a><a class="row__panel" href="${painel}" target="_blank" rel="noopener" aria-label="Ver painel: ${esc(nome)}">Ver painel ↗</a></span></div>`
+      : `<span class="row__go">${site ? 'Ver ao vivo' : 'Ver código'} ↗</span></a>`;
+    return `${abre} data-area="${area}" data-dest="${destaque}"><span class="row__i mono">(${dois(i + 1)})</span><span class="row__name">${esc(nome)}${destaque ? '<span class="row__star" aria-label="destaque">★</span>' : ''}</span><span class="row__area mono">${esc(rotulo)}</span><span class="row__what">${esc(oque)}<span class="row__tags">${esc(tags)}</span></span>${vai}`;
   }).join(''));
   $('#projCount').textContent = `${PROJETOS.length} projetos`;
 
