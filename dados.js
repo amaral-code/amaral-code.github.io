@@ -81,6 +81,16 @@ const AREAS = {
 // Os destaques aparecem primeiro e no filtro "Destaques".
 const R = (repo) => GITHUB + repo;
 const PROJETOS = [
+  ['Quanta energia comprar para amanhã?', 'ml', 'Energia · previsão diária', 'Erra 2,2% para o dia seguinte; repetir a semana anterior erra 4,7% e a programação do ONS, 3,2%', R('power-load-forecast'), 1, 'LightGBM · MLflow · GitHub Actions'],
+  ['Emprego e salário em tecnologia', 'sql', 'Trabalho · SQL', '434 milhões de registros oficiais: o mesmo perfil de desenvolvedor ganha 22% menos em Pernambuco que em São Paulo', R('tech-jobs-brazil'), 1, 'DuckDB · Parquet · custo por consulta'],
+  ['Quem vai pedir demissão?', 'ml', 'Pessoas · machine learning', '772 mil registros reais: os 10% com maior risco concentram 23% dos pedidos; sexo e raça quase não mudam o acerto', R('attrition-modeling'), 1, 'LightGBM · XGBoost · validação cruzada'],
+  ['Onde o ônibus fica preso', 'eng', 'Mobilidade · tempo real', 'Posição de cada ônibus do BRT do Rio por minuto: cinco trechos seguram 26 dos 355 ônibus no pico da manhã', R('bus-speed-monitor'), 1, 'asyncio · GeoPandas · GitHub Actions'],
+  ['Preço dos combustíveis toda semana', 'eng', 'Combustíveis · pipeline', 'A alta da gasolina chega ao posto em 81 centavos por real; a queda, em 29. A rotina roda sozinha e se testa', R('fuel-price-pipeline'), 1, 'dbt · DuckDB · GitHub Actions'],
+  ['Atraso custa duas estrelas', 'sql', 'E-commerce · SQL', 'Pedido atrasado perde 1,98 estrela. Prazo por rota em quatro estados evita 749 atrasos', R('olist-late-delivery'), 1, 'SQL · regressão · simulação'],
+  ['Radar de juros, inflação e crédito', 'eng', 'Economia · painel diário', 'O Focus erra a inflação de 12 meses em 1,8 ponto. O painel se atualiza sozinho todo dia útil', R('macro-credit-monitor'), 1, 'API do Banco Central · testes de dados'],
+  ['Mercado de seguros', 'bi', 'Seguros · Excel e Power BI', 'Mapfre tem o menor sinistro em auto entre as seis maiores e perde mercado: reduzir a comissão vale R$ 156 mi', R('insurance-market-br'), 1, 'Excel · Power BI · SUSEP'],
+  ['Reclamações que não se resolvem', 'ml', 'Atendimento · risco', '7,9 milhões de reclamações: três problemas concentram 23% dos casos sem solução', R('consumer-complaints-risk'), 1, 'LightGBM · tabela de risco para CRM'],
+  ['Inflação na prateleira', 'sql', 'Varejo · preços', 'Café subiu 39 pontos acima da inflação e sabão em pó ficou 18 abaixo: onde segurar e onde recuperar preço', R('shelf-inflation'), 1, 'IBGE · elasticidade · sazonalidade'],
   ['Energia jogada fora', 'sql', 'Energia · SQL e otimização', '21,6% da energia eólica e solar foi cortada em 2026. Uma bateria que a aproveite se paga até R$ 269 por kWh', R('cortes-energia-ons'), 1, 'DuckDB · programação linear · 11,4 milhões de linhas'],
   ['Calote novo ou antigo?', 'sql', 'Crédito · SQL', '14,3 milhões de linhas do Banco Central: em 2026 a alta virou calote novo, R$ 47 bi contra R$ 24 bi do antigo', R('credito-inadimplencia-scr'), 1, 'DuckDB · decomposição LMDI · teste no passado'],
   ['Conexão perdida', 'sql', 'Aviação · SQL', '3,8 milhões de voos da ANAC: mínimo de conexão por aeroporto e período perde de 3,7% a 6,5% menos que 60 minutos fixos', R('atrasos-voos-anac'), 1, 'DuckDB · junção por intervalo · bootstrap'],
