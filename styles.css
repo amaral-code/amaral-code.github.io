@@ -719,3 +719,90 @@ a.cert:hover .cert__go { color: var(--red); }
   .hero__foto figcaption b { font-size: 10px; }
   .hero__foto figcaption span { display: none; }
 }
+
+/* ---------- Mentor Noturno: passos clicáveis, botões e menos trabalho por quadro ---------- */
+.tour { height: 480vh; }
+.tour__pin { grid-template-areas: "txt palco" "ctl palco"; grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 40px; }
+.tour__txt { grid-area: txt; align-self: end; }
+.tour__ctl { grid-area: ctl; align-self: start; display: flex; align-items: center; gap: 12px; padding-top: 26px; }
+.palco { grid-area: palco; }
+.tour__ctl .btn { min-height: 46px; }
+.tour__volta { padding-left: 18px; padding-right: 18px; }
+.tour__volta:disabled { opacity: .3; cursor: default; }
+.tour__dica { color: var(--muted); margin-left: 6px; }
+.tour__barras { display: flex; gap: 8px; max-width: 460px; margin-bottom: 26px; }
+.tour__barras button { flex: 1; padding: 14px 0 10px; text-align: left; color: var(--muted); }
+.barra { display: block; height: 3px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+.barra i { display: block; height: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; }
+.barra__nome { display: block; margin-top: 9px; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; transition: color .2s; }
+.tour__barras button:hover, .tour__barras button[aria-current] { color: var(--fg); }
+.passos { display: grid; min-height: 0; }
+.passo { position: relative; inset: auto; grid-area: 1 / 1; }
+
+/* Centro fixo: o desenho de 270 x 540 pode ser maior que o palco antes da escala. */
+.palco .phone { cursor: pointer; position: absolute; left: 50%; top: 50%; margin: -270px 0 0 -135px; }
+.palco .phone:hover { border-color: #6a6a66; }
+.tour__txt, .tour__ctl { position: relative; z-index: 2; }
+.phone__screen { isolation: isolate; }
+/* Tela que não aparece não é desenhada, e o que está longe fica parado. */
+.tela { visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.tela.on { visibility: visible; transition: opacity .35s; }
+.tela--floresta, .tela--floresta.on { transition: none; }
+.tela--login { z-index: 1; }
+.tela--floresta:not(.on) *, .tela--toca:not(.on) *, .mergulho .fl__mundo *, .longe * { animation-play-state: paused !important; }
+.fl__mundo { will-change: transform; }
+.fl__mundo .floresta { position: absolute; inset: 0; object-fit: cover; max-width: none; }
+
+.fl__zoom { overflow: hidden; -webkit-mask: none; mask: none; background: radial-gradient(circle at 72.5% 60%, transparent 0 18%, rgba(20, 10, 4, .55) 55%, rgba(20, 10, 4, .92) 85%); }
+.fl__zoom i { position: absolute; left: 72.5%; top: 60%; width: 1000px; height: 1000px; margin: -500px; will-change: transform;
+  background: repeating-conic-gradient(rgba(255, 247, 214, .4) 0 1.5deg, transparent 1.5deg 12deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 9%, #000 30%); mask: radial-gradient(circle, transparent 0 9%, #000 30%); }
+
+.tc__janela { filter: none; }
+.tc__feixe { mix-blend-mode: normal; background: linear-gradient(rgba(253, 230, 138, .32), rgba(253, 230, 138, 0) 85%); }
+.tc__alts button { background: #fff; color: #1d2a4a; border: 2px solid #e2e4ea; border-bottom-width: 4px; border-radius: 10px; padding: 11px 4px; text-align: center; font-size: 11px; font-weight: 800; transition: background .2s, border-color .2s; }
+.tc__alts button:hover { border-color: #4C8DF6; }
+.tc__alts button.on { border-color: #16a34a; background: #dcfce7; color: #166534; }
+.tc__alts button.erro { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+.tc__ok { z-index: 2; }
+.tc__ok div { display: grid; gap: 2px; line-height: 1.25; }
+.tc__ok em { white-space: nowrap; flex: none; }
+.tc__ok.erro { background: #fef2f2; color: #991b1b; border-color: #dc2626; }
+
+@media (max-width: 860px) {
+  .tour__pin { gap: 0 18px; }
+  .tour__dica, .barra__nome { display: none; }
+  .tour__barras { margin-bottom: 14px; }
+}
+@media (max-width: 600px) {
+  .tour { height: 460vh; }
+  .tour__pin { grid-template-areas: "txt" "palco" "ctl"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding: 70px var(--pad) 14px; }
+  .tour__txt { align-self: start; }
+  .tour__barras { max-width: none; margin-bottom: 0; gap: 6px; }
+  .tour__barras button { padding: 12px 0; }
+  .passos { min-height: 0; }
+  .passo > .mono { display: none; }
+  .passo p { font-size: 13px; line-height: 1.45; }
+  .tour__ctl { padding-top: 0; align-self: end; }
+  .tour__ctl #tourAvancar { flex: 1; justify-content: center; }
+  /* Detalhes de poucos pixels que o celular redesenharia sem ninguém notar. */
+  .fl-mato, .fl-fumaca, .fl-folha, .fl-rabo, .fl-asa { animation: none; }
+}
+/* Celular deitado: pouca altura, então o texto encolhe. */
+@media (max-height: 520px) {
+  .tour__pin { padding-top: 62px; }
+  .tour__barras { margin-bottom: 0; }
+  .passos { min-height: 0; }
+  .passo > .mono { display: none; }
+  .passo h3 { font-size: 26px; }
+  .passo h3 br { display: none; }
+  .passo p { margin-top: 6px; font-size: 12.5px; line-height: 1.4; }
+  .tour__ctl { padding-top: 8px; }
+}
+/* O texto antigo sai antes de o novo entrar: nada de letra por cima de letra. */
+.passo { visibility: hidden; transition: opacity .14s, transform .14s, visibility 0s .14s; }
+.passo.on { visibility: visible; transition: opacity .35s .12s, transform .35s .12s; }
+/* Cor de fundo da floresta enquanto a imagem não chega; na toca, o buraco abre só na madeira. */
+.fl__mundo { background: linear-gradient(#BAE6FD, #E0F2FE 34%, #D9F99D 38%, #86EFAC); }
+.tc__janela, .tc__rot, .tc__q { transition: opacity .25s; }
+.tela--toca:not(.dentro) :is(.tc__janela, .tc__rot, .tc__q) { opacity: 0; }

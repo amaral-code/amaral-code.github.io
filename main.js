@@ -110,7 +110,7 @@ const dois = (n) => String(n).padStart(2, '0');
 (function rede() {
   const cv = $('#rede'); const ctx = cv.getContext('2d');
   let w, h, pts = [], dpr = Math.min(devicePixelRatio || 1, 2);
-  const mouse = { x: -999, y: -999 };
+  const mouse = { x: -999, y: -999 }; let visivel = true; let pedido = 0;
   function medir() {
     w = cv.clientWidth; h = cv.clientHeight;
     cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -143,11 +143,13 @@ const dois = (n) => String(n).padStart(2, '0');
       ctx.fillStyle = p.hot ? '#e5342e' : 'rgba(243,243,241,.7)';
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
     }
-    if (!calmo) requestAnimationFrame(quadro);
+    pedido = !calmo && visivel ? requestAnimationFrame(quadro) : 0;
   }
   addEventListener('resize', medir);
   cv.parentElement.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
   medir(); quadro();
+  // Fora da tela, a rede para: não disputa o processador com o resto da página.
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel && !pedido && !calmo) pedido = requestAnimationFrame(quadro); }).observe(cv);
 })();
 
 // ---------- Manifesto acende palavra por palavra ao rolar ----------
@@ -195,137 +197,228 @@ new IntersectionObserver((entradas, obs) => {
 }, { threshold: 0.4 }).observe($('#stats'));
 
 // ---------- Mentor Noturno: a seção fica presa e só o celular muda ----------
-// A seção é alta (um trecho de rolagem por passo), mas o conteúdo fica
-// preso na tela: a rolagem vira o progresso da animação, de 0 a 1.
-// Login, floresta, subida até a toca, zoom no buraco e a missão abrindo.
+// A rolagem vira o progresso da animação. Quem prefere não rolar avança pelo
+// botão, pelas barras do topo ou tocando no próprio celular; na missão dá
+// para responder de verdade. O cenário parado da floresta é imagem pronta
+// (assets/floresta-*.webp): só o que se mexe é desenhado a cada quadro.
 (function tour() {
-  const tour = $('#tour'); const passos = $$('.passo'); const N = passos.length;
-  const phone = $('.palco .phone'); const sagui = $('#sagui'); const trilha = $('#trilha');
-  const POSE = { acena: 'assets/sagui-acena.png', corre: 'assets/sagui-corre.png', pisa: 'assets/sagui-pisa.png', sobe: 'assets/sagui-sobe.png', festa: 'assets/sagui-comemora.png' };
-  const MEIO_DA_TRILHA = trilha.getTotalLength() * 0.5; // do pé da árvore feita ao pé da árvore da vez
+  const tour = $('#tour'); const pino = $('.tour__pin', tour); const palco = $('.palco', tour);
+  const passos = $$('.passo', tour); const N = passos.length;
+  const phone = $('.phone', palco); const sagui = $('#sagui'); const trilha = $('#trilha');
+  const barras = $$('#tourBarras button'); const enche = barras.map((b) => $('i', b));
+  const avancar = $('#tourAvancar'); const voltar = $('#tourVoltar');
+  const el = Object.fromEntries(['lgEmail', 'lgSenha', 'lgCursorE', 'lgCursorS', 'lgBtn', 'lgSagui', 'lgBalao', 'telaLogin', 'telaFloresta', 'telaToca',
+    'flMundo', 'flZoom', 'flRaios', 'flPuf', 'flFala', 'flCansaco', 'missao', 'brilhoToca', 'arvoreDaVez', 'poeira',
+    'tcTitulo', 'tcV', 'tcF', 'tcOk', 'tcOkTit', 'tcOkTxt', 'tcOkXp', 'tcOkImg'].map((id) => [id, document.getElementById(id)]));
+  const arte = (p) => `assets/sagui-${p}.webp`;
+  const POSE = { acena: arte('acena'), corre: arte('corre'), pisa: arte('pisa'), sobe: arte('sobe'), festa: arte('comemora') };
   const PE = { x: 174, y: 329 }; const TOCA = { x: 174, y: 281 }; const TAM = 40;
   const EMAIL = 'aluno@mentornoturno.app';
   const lim = (v) => Math.min(1, Math.max(0, v));
   const fase = (t, a, b) => lim((t - a) / (b - a));
-  let poseAtual = ''; let ativo = -1;
+
+  // Quanto de rolagem cada passo ocupa: o primeiro é uma tela parada, então é curto.
+  const PESO = [0.45, 1.1, 1.15, 1.3, 1]; const SOMA = PESO.reduce((a, b) => a + b, 0);
+  const INICIO = PESO.map((_, i) => PESO.slice(0, i).reduce((a, b) => a + b, 0) / SOMA);
+  const global = (passo, t) => INICIO[passo] + (t * PESO[passo]) / SOMA;
+  // Onde o botão para: conta aberta, missão na floresta, porta da toca, pergunta e resposta.
+  const PARADAS = [global(0, 0), global(1, 0.94), global(2, 0.97), global(3, 0.5), global(4, 0.3), global(4, 0.98)];
+
+  // Só toca no DOM quando o valor muda de fato.
+  const antes = new Map();
+  const muda = (chave, valor, aplica) => { if (antes.get(chave) !== valor) { antes.set(chave, valor); aplica(valor); } };
+  const mostra = (nome, sim) => muda(`${nome}.on`, Boolean(sim), (v) => el[nome].classList.toggle('on', v));
+  const texto = (nome, v) => muda(`${nome}.txt`, v, () => { el[nome].textContent = v; });
+  const estilo = (nome, prop, v) => muda(`${nome}.${prop}`, v, () => el[nome].style.setProperty(prop, v));
+  const opaco = (nome, v) => muda(`${nome}.op`, v, () => el[nome].setAttribute('opacity', v));
+  const imagem = (nome, src) => muda(`${nome}.src`, src, () => { el[nome].src = src; });
+
+  // Pontos da trilha calculados uma vez, do pé da árvore feita ao pé da árvore da vez.
+  const MEIO = trilha.getTotalLength() * 0.5;
+  const PONTOS = Array.from({ length: 241 }, (_, i) => { const p = trilha.getPointAtLength((MEIO * i) / 240); return { x: p.x, y: p.y }; });
+  const ponto = (l) => {
+    const k = lim(l / MEIO) * 240; const i = Math.min(239, Math.floor(k)); const a = PONTOS[i], b = PONTOS[i + 1];
+    return { x: a.x + (b.x - a.x) * (k - i), y: a.y + (b.y - a.y) * (k - i) };
+  };
 
   sagui.setAttribute('x', -TAM / 2); sagui.setAttribute('y', -TAM);
-  const pose = (p) => { if (p !== poseAtual) { sagui.setAttribute('href', POSE[p]); poseAtual = p; } };
-  const por = (x, y, espelho, escala = 1, giro = 0) => sagui.setAttribute('transform', `translate(${x} ${y}) scale(${espelho ? -escala : escala} ${escala}) rotate(${giro})`);
-  const poeira = $('#poeira');
-  const mostra = (el, sim) => el.classList.toggle('on', sim);
+  const pose = (p) => muda('pose', p, () => sagui.setAttribute('href', POSE[p]));
+  const por = (x, y, espelho, escala = 1, giro = 0) => {
+    const v = `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(espelho ? -escala : escala).toFixed(3)} ${escala.toFixed(3)}) rotate(${giro})`;
+    muda('sagui', v, () => sagui.setAttribute('transform', v));
+  };
 
   function login(passo, t) {
     // Passo 1: a tela parada. Passo 2: digita e-mail, senha e toca em Entrar.
-    const k = passo === 0 ? 0 : t;
-    const nEmail = Math.round(EMAIL.length * fase(k, 0.05, 0.45));
-    const nSenha = Math.round(8 * fase(k, 0.5, 0.72));
-    $('#lgEmail').textContent = EMAIL.slice(0, nEmail);
-    $('#lgSenha').textContent = '•'.repeat(nSenha);
-    mostra($('#lgCursorE'), k > 0.02 && k < 0.47);
-    mostra($('#lgCursorS'), k >= 0.47 && k < 0.74);
-    mostra($('#lgBtn'), k >= 0.78);
-    const entrou = k >= 0.86;
-    $('#lgSagui').src = entrou ? 'assets/sagui-comemora.png' : 'assets/sagui-oi.png';
-    $('#lgBalao').textContent = entrou ? 'Boa! Vamos para a floresta.' : 'Oi! Eu sou o sagui. Bora estudar pro ENEM?';
+    const k = passo === 0 ? 0 : passo === 1 ? t : 1;
+    texto('lgEmail', EMAIL.slice(0, Math.round(EMAIL.length * fase(k, 0.03, 0.42))));
+    texto('lgSenha', '•'.repeat(Math.round(8 * fase(k, 0.47, 0.7))));
+    mostra('lgCursorE', k > 0.01 && k < 0.44);
+    mostra('lgCursorS', k >= 0.44 && k < 0.72);
+    mostra('lgBtn', k >= 0.77);
+    const entrou = k >= 0.84;
+    imagem('lgSagui', entrou ? arte('comemora') : arte('oi'));
+    texto('lgBalao', entrou ? 'Boa! Vamos para a floresta.' : 'Oi! Eu sou o sagui. Bora estudar pro ENEM?');
   }
 
   function floresta(passo, t) {
-    const mundo = $('#flMundo'); let zoom = 1;
+    let zoom = 1; let po = 0;
+    if (passo <= 1) { pose('acena'); por(PONTOS[0].x, PONTOS[0].y, false); }
     if (passo === 2) {
       // Chega na Central e corre da árvore feita até a da vez.
-      const correr = fase(t, 0.3, 0.95);
-      if (correr === 0) { pose('acena'); const p = trilha.getPointAtLength(0); por(p.x, p.y, false); }
+      const correr = fase(t, 0.22, 0.9);
+      if (correr === 0 || correr === 1) { pose('acena'); const p = ponto(correr * MEIO); por(p.x, p.y, false); }
       else {
-        const l = correr * MEIO_DA_TRILHA; const p = trilha.getPointAtLength(l);
-        const adiante = trilha.getPointAtLength(Math.min(MEIO_DA_TRILHA, l + 2));
-        const esquerda = adiante.x < p.x;
-        if (correr === 1) { pose('acena'); por(p.x, p.y, false); poeira.setAttribute('opacity', '0'); }
-        else {
-          // Galope de sagui, nas quatro patas: um salto esticado e uma
-          // pisada encolhida a cada PASSO, corpo deitado para a frente e
-          // poeira saindo de cada pisada (as duas poses de corrida da arte).
-          const PASSO = 10; const k = l % (2 * PASSO); const noAr = k < PASSO;
-          pose(noAr ? 'corre' : 'pisa');
-          const salto = noAr ? Math.sin((k / PASSO) * Math.PI) * 7 : 0;
-          por(p.x, p.y - salto, esquerda, 1, noAr ? 16 : 6);
-          const pe = trilha.getPointAtLength(l - k + PASSO);
-          poeira.setAttribute('transform', `translate(${pe.x} ${pe.y}) scale(${esquerda ? -1 : 1} 1)`);
-          poeira.setAttribute('opacity', noAr ? '0' : String(1 - (k - PASSO) / PASSO));
+        // Galope de sagui, nas quatro patas: um salto esticado e uma
+        // pisada encolhida a cada PASSO, corpo deitado para a frente e
+        // poeira saindo de cada pisada (as duas poses de corrida da arte).
+        const l = correr * MEIO; const p = ponto(l); const esquerda = ponto(l + 2).x < p.x;
+        const PASSO = 10; const k = l % (2 * PASSO); const noAr = k < PASSO;
+        pose(noAr ? 'corre' : 'pisa');
+        por(p.x, p.y - (noAr ? Math.sin((k / PASSO) * Math.PI) * 7 : 0), esquerda, 1, noAr ? 16 : 6);
+        if (!noAr) {
+          const pe = ponto(l - k + PASSO); po = 1 - (k - PASSO) / PASSO;
+          el.poeira.setAttribute('transform', `translate(${pe.x.toFixed(1)} ${pe.y.toFixed(1)}) scale(${esquerda ? -1 : 1} 1)`);
         }
       }
-      if (correr === 0) poeira.setAttribute('opacity', '0');
     } else if (passo === 3) {
-      poeira.setAttribute('opacity', '0');
       // Sobe o tronco (um braço de cada vez), acena na porta e mergulha.
-      const subir = fase(t, 0, 0.4); const mergulho = fase(t, 0.55, 0.7);
-      if (t < 0.4) pose('sobe'), por(PE.x - 14, PE.y + (TOCA.y + TAM / 2 - PE.y) * subir, Math.floor(subir * 6) % 2 === 1);
-      else if (t < 0.55) pose('acena'), por(TOCA.x - 14, TOCA.y + TAM / 2, false);
-      else pose('festa'), por(TOCA.x - 14 + 14 * mergulho, TOCA.y + TAM / 2 - 6 * mergulho, false, 1 - mergulho);
-      zoom = 1 + 7 * Math.pow(fase(t, 0.68, 1), 2);
+      const subir = fase(t, 0, 0.36); const mergulho = fase(t, 0.55, 0.68); const y = TOCA.y + TAM / 2;
+      if (t < 0.36) { pose('sobe'); por(PE.x - 14, PE.y + (y - PE.y) * subir, Math.floor(subir * 6) % 2 === 1); }
+      else if (t < 0.55) { pose('acena'); por(TOCA.x - 14, y, false); }
+      else { pose('festa'); por(TOCA.x - 14 + 14 * mergulho, y - 6 * mergulho, false, 1 - mergulho); }
+      zoom = 1 + 4.5 * Math.pow(fase(t, 0.64, 1), 2);
     }
-    mundo.style.transform = `scale(${zoom})`;
+    opaco('poeira', po.toFixed(2));
+    muda('mergulho', zoom > 1, (v) => tour.classList.toggle('mergulho', v));
+    estilo('flMundo', 'transform', `scale(${zoom.toFixed(4)})`);
     // Cutscene: a tela escurece nas bordas, linhas de velocidade puxam o
     // olho para o buraco e um "puf" de estrelas marca a entrada do sagui.
-    const z = passo === 3 ? fase(t, 0.62, 1) : 0;
-    const zoomEl = $('#flZoom');
-    zoomEl.style.opacity = String(z);
-    zoomEl.style.setProperty('--giro', `${z * 40}deg`);
-    const puf = passo === 3 ? fase(t, 0.64, 0.8) : 0;
-    $('#flPuf').style.opacity = puf > 0 && puf < 1 ? String(1 - puf) : '0';
-    $('#flPuf').style.setProperty('--r', `${6 + puf * 26}px`);
-    // Treme de leve no começo do zoom, no máximo 3 px.
-    const treme = passo === 3 && t > 0.68 && t < 0.8 && !calmo ? Math.sin(t * 900) * 3 * (1 - fase(t, 0.68, 0.8)) : 0;
-    $('#telaFloresta').style.transform = `translate(${treme}px, ${treme * 0.6}px)`;
-    mostra($('#flFala'), passo === 3 && t >= 0.4 && t < 0.56);
-    $('#brilhoToca').setAttribute('opacity', passo === 3 ? String(0.4 + 0.6 * Math.abs(Math.sin(t * 12))) : '0');
-    mostra($('#flCansaco'), passo === 2 && t > 0.05 && t < 0.9);
-    mostra($('#missao'), passo === 2 && t > 0.9);
-    $('#arvoreDaVez').textContent = passo === 2 && t < 0.95 ? '1 de 3 feita' : 'Árvore 2 de 3';
+    const z = passo === 3 ? fase(t, 0.6, 0.9) : 0;
+    estilo('flZoom', 'opacity', z.toFixed(3));
+    estilo('flRaios', 'transform', `rotate(${(z * 40).toFixed(1)}deg)`);
+    const puf = passo === 3 ? fase(t, 0.62, 0.78) : 0;
+    estilo('flPuf', 'opacity', puf > 0 && puf < 1 ? (1 - puf).toFixed(2) : '0');
+    estilo('flPuf', '--r', `${(6 + puf * 26).toFixed(1)}px`);
+    mostra('flFala', passo === 3 && t >= 0.38 && t < 0.56);
+    opaco('brilhoToca', passo === 3 ? (0.4 + 0.6 * Math.abs(Math.sin(t * 12))).toFixed(2) : '0');
+    mostra('flCansaco', passo === 2 && t > 0.04 && t < 0.86);
+    mostra('missao', (passo === 2 && t > 0.89) || (passo === 3 && t < 0.03));
+    texto('arvoreDaVez', passo < 2 || (passo === 2 && t < 0.9) ? '1 de 3 feita' : 'Árvore 2 de 3');
   }
 
+  // Resposta da missão: a de quem tocou vale mais que a da rolagem.
+  let resposta = null; let total = 0;
   function toca(passo, t) {
     // O círculo cresce do buraco da toca (72% x 60% da tela) até cobrir tudo.
-    const abre = passo === 3 ? fase(t, 0.78, 1) : passo > 3 ? 1 : 0;
-    $('#telaToca').style.clipPath = `circle(${abre * 120}% at 72.5% 60%)`;
-    mostra($('#tcTitulo'), passo === 4 || abre > 0.6);
-    mostra($('#tcV'), passo === 4 && t > 0.35);
-    mostra($('#tcOk'), passo === 4 && t > 0.5);
+    const abre = passo === 3 ? fase(t, 0.8, 0.99) : passo > 3 ? 1 : 0;
+    estilo('telaToca', 'clip-path', abre === 1 ? 'none' : `circle(${(abre * 120).toFixed(1)}% at 72.5% 60%)`);
+    muda('dentro', abre > 0.55, (v) => el.telaToca.classList.toggle('dentro', v));
+    if (passo !== 4) resposta = null;
+    const r = resposta || (passo === 4 && t > 0.6 ? 'V' : null);
+    mostra('tcTitulo', passo === 4 || abre > 0.6);
+    mostra('tcV', r === 'V');
+    muda('tcF.erro', r === 'F', (v) => el.tcF.classList.toggle('erro', v));
+    muda('tcOk.erro', r === 'F', (v) => el.tcOk.classList.toggle('erro', v));
+    mostra('tcOk', r !== null);
+    if (r === null) return;
+    texto('tcOkTit', r === 'V' ? 'Mandou bem!' : 'Quase!');
+    texto('tcOkTxt', r === 'V' ? 'O coeficiente 2 é positivo.' : 'O 2 é positivo: ela cresce.');
+    texto('tcOkXp', r === 'V' ? '+20 XP' : 'De novo');
+    imagem('tcOkImg', r === 'V' ? arte('comemora') : arte('oi'));
   }
 
-  function quadro(total) {
-    const x = Math.min(N - 0.0001, total * N);
-    const passo = Math.floor(x); const t = x - passo;
-    if (passo !== ativo) {
-      ativo = passo;
-      passos.forEach((p, k) => p.classList.toggle('on', k === passo));
-      $('#stepNum').textContent = dois(passo + 1);
-    }
-    $('#tourBar').style.width = `${total * 100}%`;
-    mostra($('#telaLogin'), passo <= 1 && !(passo === 1 && t > 0.97));
-    mostra($('#telaFloresta'), passo >= 2 || (passo === 1 && t > 0.97));
-    login(passo, t); floresta(passo, t); toca(passo, t);
+  let escala = 1; let curso = 1; let topo = 0;
+  function medirTela() {
     // O celular é desenhado em 270 x 540 e ampliado até ocupar o palco:
     // tudo dentro dele cresce junto, sem refazer cada tamanho de fonte.
-    const palco = phone.parentElement;
-    const escala = Math.min(1.6, (palco.clientHeight - 24) / 556, (palco.clientWidth - 8) / 286);
-    const giro = calmo ? 'rotate(-2deg)' : `rotateY(${-12 + 24 * total}deg) rotate(${-3 + 6 * total}deg)`;
-    phone.style.transform = `perspective(1400px) scale(${escala}) ${giro}`;
+    escala = Math.min(1.6, (palco.clientHeight - 20) / 556, (palco.clientWidth - 8) / 290);
+    curso = Math.max(1, tour.offsetHeight - pino.offsetHeight);
+    topo = tour.getBoundingClientRect().top + scrollY;
   }
-  // Rolagem suave: a roda do mouse anda aos saltos, então a animação
-  // persegue o ponto da rolagem em vez de pular junto com ela.
-  let alvo = 0; let atual = 0; let rodando = false;
-  const medir = () => { const r = tour.getBoundingClientRect(); return lim(-r.top / Math.max(1, r.height - innerHeight)); };
-  function seguir() {
-    atual += (alvo - atual) * (calmo ? 1 : 0.14);
+
+  function quadro(novo) {
+    total = novo;
+    let passo = N - 1; while (passo > 0 && total < INICIO[passo]) passo -= 1;
+    const t = Math.min(0.9999, ((total - INICIO[passo]) * SOMA) / PESO[passo]);
+    muda('passo', passo, () => {
+      passos.forEach((p, k) => { p.classList.toggle('on', k === passo); p.setAttribute('aria-hidden', String(k !== passo)); });
+      barras.forEach((b, k) => { if (k === passo) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    });
+    enche.forEach((i, k) => { const v = `scaleX(${(k < passo ? 1 : k > passo ? 0 : t).toFixed(3)})`; muda(`barra${k}`, v, () => { i.style.transform = v; }); });
+    const naFloresta = passo >= 2 || (passo === 1 && t > 0.97);
+    mostra('telaLogin', !naFloresta);
+    mostra('telaFloresta', naFloresta && passo < 4);
+    mostra('telaToca', passo === 4 || (passo === 3 && t > 0.79));
+    if (passo <= 2) login(passo, t);
+    floresta(passo, t); toca(passo, t);
+    const fim = total >= PARADAS[PARADAS.length - 1] - 0.002;
+    muda('fim', fim, () => { avancar.firstElementChild.textContent = fim ? 'Ver de novo' : 'Avançar'; avancar.lastElementChild.textContent = fim ? '↺' : '→'; });
+    muda('inicio', total < 0.004, (v) => { voltar.disabled = v; });
+    const giro = calmo ? '' : `rotateY(${(-9 + 18 * total).toFixed(2)}deg) rotate(${(-2 + 4 * total).toFixed(2)}deg)`;
+    const v = `perspective(1400px) scale(${escala.toFixed(4)}) ${giro}`;
+    muda('phone', v, () => { phone.style.transform = v; });
+  }
+
+  // Rolagem suave: a roda do mouse anda aos saltos, então a animação persegue
+  // o ponto da rolagem. A conta usa o tempo, não o número de quadros: o ritmo
+  // é o mesmo em telas de 60 ou 120 Hz e em aparelhos mais lentos.
+  let alvo = 0; let atual = 0; let rodando = false; let ultimo = 0;
+  const medir = () => lim((scrollY - topo) / curso);
+  function seguir(agora) {
+    const dt = Math.min(100, agora - ultimo); ultimo = agora;
+    atual += (alvo - atual) * (calmo || viagem ? 1 : 1 - Math.exp(-dt / 90));
     if (Math.abs(alvo - atual) < 0.0004) atual = alvo;
     quadro(atual);
     if (atual !== alvo) requestAnimationFrame(seguir); else rodando = false;
   }
-  const pedir = () => { alvo = medir(); if (!rodando) { rodando = true; requestAnimationFrame(seguir); } };
-  addEventListener('scroll', pedir, { passive: true });
-  addEventListener('resize', () => quadro(atual));
-  alvo = atual = medir(); quadro(atual);
+  const pedir = () => { alvo = medir(); if (!rodando && alvo !== atual) { rodando = true; ultimo = performance.now(); requestAnimationFrame(seguir); } };
+
+  // Botão, barras e toque no celular: a página rola sozinha até a parada,
+  // passando pela animação. Qualquer gesto da pessoa retoma o controle.
+  let viagem = 0;
+  const parar = () => { cancelAnimationFrame(viagem); viagem = 0; };
+  const rolar = (p) => scrollTo({ top: topo + p * curso, behavior: 'instant' });
+  function viajar(destino) {
+    parar(); medirTela(); resposta = null;
+    const de = medir(); const dist = Math.abs(destino - de);
+    if (calmo || dist < 0.001) { rolar(destino); return; }
+    const dur = Math.min(4200, 500 + dist * 11000); const t0 = performance.now();
+    const anda = (agora) => {
+      const k = lim((agora - t0) / dur); const s = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      viagem = k < 1 ? requestAnimationFrame(anda) : 0;
+      rolar(de + (destino - de) * s);
+    };
+    viagem = requestAnimationFrame(anda);
+  }
+  const seguinte = () => { medirTela(); const p = medir(); viajar(PARADAS.find((x) => x > p + 0.004) ?? 0); };
+  const anterior = () => { medirTela(); const p = medir(); viajar([...PARADAS].reverse().find((x) => x < p - 0.004) ?? 0); };
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => { if (viagem) parar(); }, { passive: true }));
+
+  avancar.addEventListener('click', () => { if (avancar.firstElementChild.textContent === 'Ver de novo') { rolar(0); atual = 0; } else seguinte(); });
+  voltar.addEventListener('click', anterior);
+  barras.forEach((b, k) => b.addEventListener('click', () => {
+    // Vai direto ao começo do passo e mostra a animação dele.
+    medirTela(); if (Math.abs(medir() - INICIO[k]) > 0.02) { rolar(INICIO[k] + 0.001); atual = INICIO[k]; }
+    viajar(PARADAS[k]);
+  }));
+  const responder = (r) => (e) => { e.stopPropagation(); resposta = r; quadro(total); };
+  el.tcV.addEventListener('click', responder('V')); el.tcF.addEventListener('click', responder('F'));
+  phone.addEventListener('click', () => { if (total < PARADAS[4] - 0.004) seguinte(); });
+
+  // Fora da tela a animação para de gastar bateria; as poses já ficam na memória.
+  let artes = null;
+  new IntersectionObserver(([e]) => {
+    tour.classList.toggle('longe', !e.isIntersecting); if (e.isIntersecting) pedir();
+    if (e.isIntersecting && !artes) artes = [...Object.values(POSE), ...$$('img', phone).map((i) => i.src)].map((src) => { const i = new Image(); i.src = src; i.decode?.().catch(() => {}); return i; });
+  }, { rootMargin: '100% 0px' }).observe(tour);
+  addEventListener('scroll', () => { if (!tour.classList.contains('longe')) pedir(); }, { passive: true });
+  const refazer = () => { medirTela(); alvo = atual = medir(); quadro(atual); };
+  addEventListener('resize', refazer);
+  // Imagem ou fonte que carrega acima muda a posição da seção.
+  const olho = new ResizeObserver(() => { medirTela(); quadro(atual); if (!viagem) pedir(); });
+  olho.observe(document.body); olho.observe(palco);
+  refazer();
 })();
 
 // ---------- Formulário: sem servidor, abre o e-mail com a mensagem pronta ----------
