@@ -81,6 +81,11 @@ const AREAS = {
 // Os destaques aparecem primeiro e no filtro "Destaques".
 const R = (repo) => GITHUB + repo;
 const PROJETOS = [
+  ['Energia jogada fora', 'sql', 'Energia · SQL e otimização', '21,6% da energia eólica e solar foi cortada em 2026. Uma bateria que a aproveite se paga até R$ 269 por kWh', R('cortes-energia-ons'), 1, 'DuckDB · programação linear · 11,4 milhões de linhas'],
+  ['Calote novo ou antigo?', 'sql', 'Crédito · SQL', '14,3 milhões de linhas do Banco Central: em 2026 a alta virou calote novo, R$ 47 bi contra R$ 24 bi do antigo', R('credito-inadimplencia-scr'), 1, 'DuckDB · decomposição LMDI · teste no passado'],
+  ['Conexão perdida', 'sql', 'Aviação · SQL', '3,8 milhões de voos da ANAC: mínimo de conexão por aeroporto e período perde de 3,7% a 6,5% menos que 60 minutos fixos', R('atrasos-voos-anac'), 1, 'DuckDB · junção por intervalo · bootstrap'],
+  ['Aviso antes da recuperação judicial', 'sql', 'Risco · SQL', '7,6 mil balanços da CVM: com alerta do auditor e prejuízo alto, 13% pedem recuperação em um ano; sem os dois, menos de 0,5%', R('balancos-recuperacao-cvm'), 1, 'DuckDB · balanços · perda esperada'],
+  ['Rede de postos para frotas', 'sql', 'Frotas · SQL', '2,5 milhões de preços da ANP: escolher pela média de 13 semanas economiza 20 centavos por litro de diesel', R('rede-postos-combustivel'), 1, 'DuckDB · séries de preço · regra testada no futuro'],
   ['Cartão corporativo do governo', 'sql', 'Setor público · SQL', '441 mil transações viram fila de auditoria: limite legal, Lei de Benford e desvio robusto', R('gastos-publicos-sql'), 1, 'PostgreSQL · CTE recursiva · pytest'],
   ['Safra x clima', 'sql', 'Agro · SQL', '17 anos do IBGE contra 940 mil dias do INMET. A seca de 2022 custou 16,1 milhões de toneladas de soja', R('safra-clima-sql'), 1, 'Gaps and islands · haversine · views materializadas'],
   ['Funil e atribuição no GA4', 'sql', 'Marketing · BigQuery', 'Seis modelos de atribuição: tirando a própria loja do crédito, a busca orgânica sobe de 33% para 41,9%', R('funil-atribuicao-sql'), 1, 'BigQuery · PostgreSQL · LATERAL'],
