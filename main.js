@@ -36,6 +36,9 @@ const dois = (n) => String(n).padStart(2, '0');
 (function montarProjetos() {
   // Destaques primeiro; dentro de cada grupo, a ordem de dados.js.
   const lista = [...PROJETOS].sort((a, b) => b[5] - a[5]);
+  // Projetos com painel publicado viram estudos de caso, com o gráfico principal à vista.
+  $('#cases').innerHTML = PROJETOS.filter((p) => p[7]).map(([nome, , rotulo, oque, url, , tags, painel]) =>
+    `<article class="case"><a class="case__img" href="${painel}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/paineis/${url.split('/').pop()}.webp" alt="" width="720" height="446" loading="lazy"></a><span class="case__area">${esc(rotulo)}</span><h3><a href="${painel}" target="_blank" rel="noopener">${esc(nome)}</a></h3><p>${esc(oque)}</p><span class="case__tags">${esc(tags)}</span><div class="case__links"><a href="${painel}" target="_blank" rel="noopener">Ver painel</a><a href="${url}" target="_blank" rel="noopener">Ver código</a></div></article>`).join('');
   $('#tabela').insertAdjacentHTML('beforeend', lista.map(([nome, area, rotulo, oque, url, destaque, tags, painel], i) => {
     const site = !url.includes('github.com');
     // Com painel são dois links: o do código cobre a linha e o do painel fica por cima.
@@ -47,15 +50,15 @@ const dois = (n) => String(n).padStart(2, '0');
   }).join(''));
   $('#projCount').textContent = `${PROJETOS.length} projetos`;
 
-  const conta = (f) => PROJETOS.filter((p) => f === 'todos' || (f === 'dest' ? p[5] : p[1] === f)).length;
-  const filtros = [['dest', 'Destaques'], ['todos', 'Todos'], ...Object.entries(AREAS)];
+  const conta = (f) => PROJETOS.filter((p) => f === 'todos' || (f === 'dest' ? p[5] && !p[7] : p[1] === f)).length;
+  const filtros = [['dest', 'Mais destaques'], ['todos', 'Todos'], ...Object.entries(AREAS)];
   $('#filtros').innerHTML = filtros.map(([k, nome], i) =>
     `<button role="tab" aria-selected="${i === 0}" class="${i === 0 ? 'on' : ''}" data-f="${k}">${esc(nome)}<span>${conta(k)}</span></button>`).join('');
 
   const aplicar = (f) => {
     let n = 0;
     $$('#tabela .row:not(.row--head)').forEach((r) => {
-      const mostra = f === 'todos' || (f === 'dest' ? r.dataset.dest === '1' : r.dataset.area === f);
+      const mostra = f === 'todos' || (f === 'dest' ? r.dataset.dest === '1' && !r.querySelector('.row__panel') : r.dataset.area === f);
       r.classList.toggle('hide', !mostra);
       if (mostra) { n += 1; r.querySelector('.row__i').textContent = `(${dois(n)})`; }
     });

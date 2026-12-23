@@ -818,3 +818,22 @@ a.cert:hover .cert__go { color: var(--red); }
 .camp p { color: #b9b9b5; font-size: 15px; margin-top: 14px; max-width: 560px; }
 .camp__links { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: auto; padding-top: 6px; }
 @media (max-width: 760px) { .camps { grid-template-columns: 1fr; } .camp { padding: 24px 20px 28px; } }
+
+/* ---------- Estudos de caso (projetos com painel) ---------- */
+.cases { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 32px; margin: 0 var(--pad) 84px; }
+.case { grid-column: span 3; display: flex; flex-direction: column; }
+.case:nth-child(-n+2) { grid-column: span 6; }
+.case__img { display: block; background: #fff; margin-bottom: 18px; overflow: hidden; }
+.case__img img { width: 100%; height: auto; transition: opacity .2s; }
+.case__img:hover img { opacity: .86; }
+.case__area { font-size: 13px; color: var(--muted); }
+.case h3 { font-family: var(--sans); font-weight: 600; font-size: 20px; line-height: 1.22; letter-spacing: -.01em; margin: 6px 0 10px; text-wrap: balance; }
+.case:nth-child(-n+2) h3 { font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.02em; }
+.case h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.case p { color: #c9c9c5; font-size: 15px; max-width: 60ch; }
+.case__tags { font-size: 13px; color: var(--muted); margin-top: 12px; }
+.case__links { display: flex; gap: 22px; margin-top: auto; padding-top: 16px; font-size: 14px; font-weight: 500; }
+.case__links a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--red); }
+.case__links a:hover { color: var(--red); }
+@media (max-width: 1100px) { .case, .case:nth-child(-n+2) { grid-column: span 6; } }
+@media (max-width: 760px) { .cases { gap: 44px 0; margin-bottom: 56px; } .case, .case:nth-child(-n+2) { grid-column: 1 / -1; } }
